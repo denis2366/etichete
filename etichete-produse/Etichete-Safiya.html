@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etichete Safiya – Kompus</title>
+<style>
+:root{--bg:#f4f5f2;--card:#fff;--ink:#16201b;--mute:#5d6a63;--line:#d9ddd8;--acc:#0f7a4a;--acc2:#e9f5ee;--warn:#b3261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,sans-serif}
+header{display:flex;align-items:center;gap:16px;padding:12px 20px;background:var(--ink);color:#fff;flex-wrap:wrap}
+header h1{font-size:18px;margin:0 12px 0 0}
+nav button{background:transparent;color:#cfd8d3;border:0;padding:8px 14px;border-radius:6px;font:inherit;cursor:pointer}
+nav button.on{background:#fff;color:var(--ink);font-weight:600}
+main{padding:18px 20px;max-width:1400px;margin:auto}
+.grid{display:grid;grid-template-columns:300px minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:1100px){.grid{grid-template-columns:260px minmax(0,1fr)}.grid>.qcol{grid-column:1/-1}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.card h2{font-size:15px;margin:0 0 10px}
+input,textarea,select{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--acc);border-color:var(--acc)}
+textarea{min-height:90px;resize:vertical}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+button.b{font:inherit;padding:9px 14px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+button.p{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+button.d{color:var(--warn)}
+button.b:hover{filter:brightness(.96)}
+.big{font-size:17px;padding:12px 18px;width:100%;margin-top:12px}
+.list{max-height:62vh;overflow:auto;margin-top:8px}
+.item{padding:8px 10px;border-radius:6px;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+.item:hover{background:#f0f2ef}.item.on{background:var(--acc2);font-weight:600}
+.item small{color:var(--mute);font-weight:400;white-space:nowrap}
+.cat{font-size:12px;color:var(--mute);margin:10px 4px 2px;text-transform:none}
+.prev{display:flex;justify-content:center;align-items:center;background:repeating-linear-gradient(45deg,#eef0ec 0 8px,#e6e9e4 8px 16px);border-radius:8px;padding:20px;min-height:220px;overflow:auto}
+.prev .lbl{box-shadow:0 2px 10px rgba(0,0,0,.18);transform-origin:center}
+.hint{font-size:12px;color:var(--mute);margin-top:6px}
+.q{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.q div{flex:1;font-size:14px}.q small{color:var(--mute);display:block}
+.tag{display:inline-block;background:#fff4d6;color:#7a5a00;border-radius:4px;padding:1px 6px;font-size:12px}
+.hide{display:none!important}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1}
+
+/* ETICHETA (model Safiya) — dimensiuni în em, relative la fontul de bază */
+.lbl{background:#fff;color:#000;overflow:hidden;display:flex;flex-direction:column;font-family:"Arial Narrow","Archivo Narrow",Arial,sans-serif;line-height:1.15;text-transform:uppercase}
+.lbl .top{display:flex;align-items:flex-start;gap:1.5mm}
+.lbl .n{flex:1;font-weight:700;font-size:1.9em;line-height:1.02;padding-top:.3mm}
+.lbl .logo{width:42%;flex:none}.lbl .logo img{width:100%;display:block}
+.lbl .ing{margin-top:.5em}
+.lbl .ing b{font-weight:700}
+.lbl .nop{margin-top:.35em;font-weight:700}
+.lbl .st{margin-top:.25em;font-size:.95em}
+.lbl .bot{flex:1 0 auto;display:grid;grid-template-columns:52% 1fr;gap:1.6mm;margin-top:.5em}
+.lbl .bot.full{grid-template-columns:1fr}
+.lbl .nut{border:.35mm solid #000;padding:.8mm 1mm;font-size:.92em;line-height:1.2;white-space:nowrap;overflow:visible}
+.lbl .nut .h{margin-bottom:.35em}
+.lbl .nut .r{display:flex;justify-content:space-between;align-items:baseline;gap:1mm;height:1.25em;line-height:1.25em;overflow:visible}.lbl .nut .r span{flex:none}.lbl .nut .r span+span{text-transform:none}.lbl .nut .r.e{height:auto;display:block}.lbl .nut .r.e span+span{display:block;text-align:right}
+.lbl .nut .r.s{text-transform:none}.lbl .nut .gap{height:.6em}
+.lbl .dates{display:flex;flex-direction:column;justify-content:space-around;gap:.3em;text-align:center;font-size:1.08em}
+.lbl .box{border:.35mm solid #000;font-size:1.3em;font-weight:700;padding:.3mm 0;margin-top:.3mm;white-space:nowrap}
+.lbl .f{margin-top:.4em;font-size:.92em}
+
+#printArea{display:none}
+@media print{
+  body{background:#fff}
+  header,main,.toast{display:none!important}
+  #printArea{display:block}
+  #printArea .lbl{page-break-after:always;break-after:page;box-shadow:none}
+  #printArea .lbl:last-child{page-break-after:auto;break-after:auto}
+}
+#measure{position:absolute;left:-9999px;top:0}
+</style>
+<style id="pageStyle"></style>
+</head>
+<body>
+<header>
+  <h1>Etichete Safiya</h1>
+  <nav>
+    <button data-v="print" class="on">Printare</button>
+    <button data-v="tpl">Template-uri</button>
+    <button data-v="set">Setări</button>
+  </nav>
+</header>
+
+<main>
+<!-- PRINTARE -->
+<section id="v-print">
+  <div class="grid">
+    <div class="card">
+      <h2>Produs</h2>
+      <input id="search" placeholder="Caută produs… (Ctrl+F)">
+      <div class="list" id="plist"></div>
+    </div>
+    <div class="card">
+      <h2 id="selName">Alege un produs</h2>
+      <label style="display:flex;gap:8px;align-items:center;margin:4px 0 2px;color:var(--ink);font-size:15px;font-weight:600;cursor:pointer"><input type="checkbox" id="fLotBlank" style="width:20px;height:20px"> Casete goale: data producției, expirarea și lotul le scriu cu pixul</label>
+      <div class="row">
+        <div><label>Data producției</label><input type="date" id="fProd"></div>
+        <div><label id="expLbl">Data expirării</label><input type="date" id="fExp"></div>
+      </div>
+      <div class="row">
+        <div><label>Lot</label><input id="fLot"></div>
+        <div><label>Cantitate netă (opțional)</label><input id="fWeight" placeholder="ex. 250 g"></div>
+        <div style="max-width:110px"><label>Nr. etichete</label><input type="number" id="fCopies" min="1" value="1"></div>
+      </div>
+      <div class="hint" id="autoHint"></div>
+      <label>Previzualizare</label>
+      <div class="prev" id="prev"></div>
+      <div class="row">
+        <button class="b big" id="btnQueue">+ Adaugă în listă</button>
+        <button class="b p big" id="btnPrint">Printează acum (Enter)</button>
+      </div>
+    </div>
+    <div class="card qcol">
+      <h2>Listă de printat</h2>
+      <div id="queue"><div class="hint">Adaugă mai multe produse și printează-le pe toate deodată.</div></div>
+      <div class="row">
+        <button class="b d big" id="btnClearQ">Golește</button>
+        <button class="b p big" id="btnPrintQ">Printează lista</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEMPLATES -->
+<section id="v-tpl" class="hide">
+  <div class="grid" style="grid-template-columns:300px minmax(0,1fr) minmax(0,1fr)">
+    <div class="card">
+      <h2>Template-uri</h2>
+      <button class="b p" id="btnNew" style="width:100%">+ Produs nou</button>
+      <input id="tsearch" placeholder="Caută…" style="margin-top:8px">
+      <div class="list" id="tlist"></div>
+    </div>
+    <div class="card">
+      <h2>Editare</h2>
+      <div id="tform" class="hide">
+        <div class="row">
+          <div><label>Denumire produs</label><input id="tName"></div>
+          <div style="max-width:160px"><label>Categorie</label><input id="tCat" list="cats"></div>
+        </div>
+        <datalist id="cats"></datalist>
+        <label>Ingrediente (alergenii între *steluțe* → apar îngroșați)</label>
+        <textarea id="tIng" placeholder="Ingrediente: carne de vită 80%, apă, sare, condimente, *MUȘTAR*…"></textarea>
+        <label>Condiții de păstrare</label>
+        <input id="tStore" placeholder="A se păstra la 0–4 °C">
+        <div class="row">
+          <div><label>Valabilitate (zile)</label><input type="number" id="tDays" min="0" placeholder="ex. 30"></div>
+          <div><label>Text expirare</label>
+            <select id="tExpTxt">
+              <option>Expiră la:</option>
+              <option>A se consuma până la:</option>
+              <option>A se consuma de preferință înainte de:</option>
+              <option>Data expirării:</option>
+            </select></div>
+        </div>
+        <div class="row">
+          <div><label>Cantitate netă implicită</label><input id="tWeight" placeholder="ex. 250 g (gol = nu apare)"></div>
+          <div><label>Linie îngroșată</label><input id="tExtra" placeholder="Nu conține carne de porc…"></div>
+        </div>
+        <label style="margin-top:14px;font-weight:600;color:var(--ink)">Valori nutriționale per 100 g (rândurile apar mereu; un câmp gol rămâne liber pe etichetă)</label>
+        <div class="row">
+          <div><label>Valoare energetică (kcal)</label><input id="nEn" placeholder="321"></div>
+          <div><label>Grăsime (g)</label><input id="nFat" placeholder="23"></div>
+          <div><label>– din care acizi grași (g)</label><input id="nSat" placeholder="7,1"></div>
+        </div>
+        <div class="row">
+          <div><label>Carbohidrați (g)</label><input id="nCarb" placeholder="1,4"></div>
+          <div><label>– din care zaharuri (g)</label><input id="nSug" placeholder="1,4"></div>
+          <div><label>Proteine (g)</label><input id="nProt" placeholder="28"></div>
+          <div><label>Sare (g)</label><input id="nSalt" placeholder="max 6"></div>
+        </div>
+        <div class="row">
+          <button class="b d big" id="btnDel">Șterge</button>
+          <button class="b big" id="btnDup">Duplică</button>
+          <button class="b p big" id="btnSave">Salvează</button>
+        </div>
+      </div>
+      <div id="tempty" class="hint">Alege un produs din listă sau creează unul nou.</div>
+    </div>
+    <div class="card">
+      <h2>Previzualizare</h2>
+      <div class="prev" id="tprev"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SETARI -->
+<section id="v-set" class="hide">
+  <div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+    <div class="card">
+      <h2>Eticheta</h2>
+      <div class="row">
+        <div><label>Lățime (mm)</label><input type="number" id="sW" step="1"></div>
+        <div><label>Înălțime (mm)</label><input type="number" id="sH" step="1"></div>
+        <div><label>Margine internă (mm)</label><input type="number" id="sPad" step="0.5"></div>
+      </div>
+      <div class="row">
+        <div><label>Font maxim (pt)</label><input type="number" id="sFont" step="0.5"></div>
+        <div><label>Font minim (pt)</label><input type="number" id="sMin" step="0.5"></div>
+      </div>
+      <label>Text subsol (producător / distribuitor) — apare pe toate etichetele</label>
+      <textarea id="sFooter" style="min-height:60px"></textarea>
+      <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="sLogo" style="width:auto"> Logo SAFIYA în colțul din dreapta sus</label>
+      <label>Format lot automat</label>
+      <input id="sLot">
+      <div class="hint">Coduri: <b>ZZ</b> zi, <b>LL</b> lună, <b>AA</b> an (2 cifre), <b>AAAA</b> an (4 cifre), <b>NNN</b> ziua din an. Ex: <b>L-ZZLLAA</b> → L-201126. Gol = lot manual.</div>
+      <button class="b p big" id="btnSaveSet">Salvează setările</button>
+    </div>
+    <div class="card">
+      <h2>Backup</h2>
+      <p class="hint" style="font-size:14px">Template-urile sunt salvate în browserul acestui calculator. Fă un backup din când în când (sau ca să le muți pe alt PC).</p>
+      <div class="row">
+        <button class="b big" id="btnExport">Exportă backup (.json)</button>
+        <button class="b big" id="btnImport">Importă backup</button>
+      </div>
+      <input type="file" id="fileImp" accept=".json" class="hide">
+      <h2 style="margin-top:22px">Setare imprimantă (o singură dată)</h2>
+      <ol class="hint" style="font-size:14px;padding-left:18px">
+        <li>Instalează driverul HPRT pentru Windows de pe site-ul HPRT.</li>
+        <li>Panou de control → Imprimante → HPRT → <i>Preferințe imprimare</i> → setează mărimea hârtiei egală cu eticheta (ex. 50 × 30 mm).</li>
+        <li>Deschide fișierul ăsta în <b>Chrome</b>. La primul print: alege imprimanta HPRT, <b>Margini: Niciuna</b>, <b>Scalare: 100%</b> / Implicit, debifează <i>Antet și subsol</i>. Chrome ține minte setările.</li>
+        <li>Opțional: pornește Chrome cu <code>--kiosk-printing</code> ca să printeze direct, fără fereastra de dialog.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="printArea"></div>
+<div id="measure"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const KEY='safiya-etichete-v3';
+const LOGO='data:image/png;base64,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';
+const PRODUSE_INITIALE=[{"name": "Cabanos vită", "cat": "Vită", "ing": "*Ingrediente:* carne vită lucru 98%, apă, sare, difosfat de sodiu, dextroză, zahăr, condimente și extract de condimente, usturoi, acid ascorbic, glutamat monosodic, arome, arome naturale, nitrit de sodiu, colorant.", "store": "Produs refrigerat. A se păstra la 2–6 °C, umid. 75–85%", "nEn": "312", "nFat": "28", "nSat": "12", "nCarb": "1,0", "nSug": "0,7", "nFib": "", "nProt": "14", "nSalt": "1,7", "days": 21}, {"name": "Cârnăciori crud uscați vită", "cat": "Vită", "ing": "*Ingrediente:* carne lucru vită, seu vită, sare, piper, usturoi, culturi starter. Poate conține urme de alergeni.", "store": "Produs crud uscat. A se păstra la 4–8 °C", "nEn": "420", "nFat": "36", "nSat": "16", "nCarb": "4,8", "nSug": "0,5", "nFib": "", "nProt": "19", "nSalt": "3,0", "days": 60}, {"name": "Cârnăciori grătărel", "cat": "Vită", "ing": "*Ingrediente:* carne vită lucru (RO), seu vită, apă, sare, condimente și extracte de condimente (*muștar*), zaharuri (dextroză, *lactoză*), corector de aciditate (glucono-delta-lactonă), potențiator de aromă (glutamat monosodic), antioxidant (acid ascorbic, izoascorbat de sodiu), arome naturale, conservant (nitrit de sodiu), cultură starter.", "store": "Produs refrigerat. A se păstra la 4–8 °C", "nEn": "234", "nFat": "16", "nSat": "6,7", "nCarb": "0,5", "nSug": "0,5", "nFib": "", "nProt": "22", "nSalt": "1,6", "days": 21}, {"name": "Cârnăciori tătărești", "cat": "Vită", "ing": "*Ingrediente:* carne de vită, seu de vită, sare, cimbru, piper, cili, usturoi.", "store": "Produs refrigerat. A se păstra la 0–4 °C", "nEn": "283", "nFat": "24", "nSat": "11", "nCarb": "0,8", "nSug": "<0,5", "nFib": "", "nProt": "16", "nSalt": "2,0", "days": ""}, {"name": "Cârnați măcelărești de curcan", "cat": "Curcan-Pui", "ing": "*Ingrediente:* carne lucru curcan min. 79%, pulpă curcan cu piele min. 19% (RO), sare, condimente naturale, ierburi mediteraneene, conservant: nitrit de sodiu. Membrană artificială comestibilă. Poate conține urme de: *soia*, *lactoză*, *ou*, *muștar* și *țelină*.", "store": "Produs refrigerat. A se păstra la 0–4 °C", "nEn": "161", "nFat": "8,4", "nSat": "1,9", "nCarb": "<0,5", "nSug": "<0,5", "nFib": "", "nProt": "21", "nSalt": "1,9", "days": ""}, {"name": "Cârnați mediteraneeni", "cat": "Curcan-Pui", "ing": "*Ingrediente:* carne de curcan cu piele (RO), sare, mentă, condimente naturale (usturoi, boia, piper), conservant: nitrit de sodiu. Membrană naturală de oaie. Poate conține urme de: *soia*, *lactoză*, *ou*, *muștar* și *țelină*.", "store": "Produs refrigerat. A se păstra la 0–4 °C", "nEn": "185", "nFat": "14", "nSat": "3,6", "nCarb": "<0,5", "nSug": "<0,5", "nFib": "", "nProt": "14", "nSalt": "1,6", "days": ""}, {"name": "Crenvurști de casă afumați", "cat": "Curcan-Pui", "ing": "*Ingrediente:* carne de curcan cu piele (RO), sare, condimente naturale (usturoi, boia, piper, nucșoară), conservant: nitrit de sodiu. Membrană naturală: maț de oaie. Poate conține urme de: *soia*, *lactoză*, *ou*, *muștar* și *țelină*.", "store": "Produs refrigerat. A se păstra la 0–4 °C. A se consuma după tratament termic", "nEn": "178", "nFat": "14", "nSat": "3,5", "nCarb": "<0,5", "nSug": "<0,5", "nFib": "", "nProt": "14", "nSalt": "1,5", "days": 21}, {"name": "Crenvurști de vită Angus", "cat": "Vită", "ing": "*Ingrediente:* carne de vită Angus, apă, sare, extract de condimente, antioxidant E330, E316, conservant: nitrit de sodiu, arome. Produs în membrană artificială comestibilă. Ambalat în atmosferă protectoare.", "store": "Produs refrigerat. A se păstra la 0–4 °C", "nEn": "282", "nFat": "25", "nSat": "8,8", "nCarb": "1,3", "nSug": "<0,5", "nFib": "", "nProt": "12", "nSalt": "1,6", "days": 21}, {"name": "Crenvurști vită", "cat": "Vită", "ing": "*Ingrediente:* carne vită lucru 98%, apă, usturoi, piper, di- și trifosfat de sodiu, dextroză, zahăr, acid ascorbic, hidrolizat proteic vegetal, arome, colorant, nitrit de sodiu.", "store": "Produs refrigerat. A se păstra la 2–4 °C, umid. 75–85%", "nEn": "268", "nFat": "23", "nSat": "9,7", "nCarb": "1,0", "nSug": "0,7", "nFib": "", "nProt": "14", "nSalt": "1,8", "days": 21}, {"name": "Drob de Poiana", "cat": "Curcan-Pui", "ing": "Produs copt. *Ingrediente:* carne, pipote, ficat, inimă curcan, *ouă*, sare amestec, ceapă verde, mărar, condimente. Conservant: nitrit de sodiu.", "store": "Produs refrigerat. A se păstra la 0–4 °C", "nEn": "159", "nFat": "6,9", "nSat": "1,5", "nCarb": "2,8", "nSug": "<0,5", "nFib": "", "nProt": "22", "nSalt": "1,3", "days": ""}, {"name": "Ghiudem tătăresc", "cat": "Vită", "ing": "*Ingrediente:* carne de vită, seu de vită, sare, cimbru, piper, cili, usturoi, boia, membrană de vită.", "store": "Produs refrigerat. A se păstra la 0–4 °C", "nEn": "283", "nFat": "24", "nSat": "11", "nCarb": "0,8", "nSug": "<0,5", "nFib": "", "nProt": "16", "nSalt": "2,0", "days": ""}, {"name": "Jambon din piept de curcan", "cat": "Curcan-Pui", "ing": "Produs fiert și afumat. *Ingrediente:* piept de curcan, sare, condimente naturale, conservant: nitrit de sodiu.", "store": "Produs refrigerat. A se păstra la 0–4 °C", "nEn": "111", "nFat": "<0,5", "nSat": "0,1", "nCarb": "<0,5", "nSug": "<0,5", "nFib": "", "nProt": "27", "nSalt": "1,9", "days": 30}, {"name": "Jumări de vită", "cat": "Vită", "ing": "*Ingrediente:* seu de vită din tranșare (RO), sare.", "store": "Produs refrigerat. A se păstra la 4–8 °C", "nEn": "346", "nFat": "25", "nSat": "8,8", "nCarb": "<0,5", "nSug": "<0,5", "nFib": "", "nProt": "30", "nSalt": "1,4", "days": 45}, {"name": "Limbă vită", "cat": "Vită", "ing": "*Ingrediente:* limbă vită (RO), apă, sare, zaharuri (dextroză, zahăr), potențiator de aromă (glutamat monosodic), antioxidant (ascorbat de sodiu), extract de condimente, condimente naturale, conservant (nitrit de sodiu).", "store": "Produs refrigerat. A se păstra la 4–8 °C", "nEn": "132", "nFat": "2,0", "nSat": "0,9", "nCarb": "0,5", "nSug": "<0,5", "nFib": "", "nProt": "28", "nSalt": "1,4", "days": 45}, {"name": "Parizer de vită", "cat": "Vită", "ing": "Produs fiert și afumat. *Ingrediente:* carne de vită, seu de vită, conservant: nitrit de sodiu (E250), stabilizatori: polifosfați (E450/E452), caragenan (E407), antioxidant: acid ascorbic (E300), arome, dextroză, amestec de condimente (boia, piper, usturoi, nucșoară). Produs în membrană necomestibilă.", "store": "Produs refrigerat. A se păstra la 0–4 °C", "nEn": "267", "nFat": "23", "nSat": "9,6", "nCarb": "0,9", "nSug": "<0,5", "nFib": "", "nProt": "14", "nSalt": "1,7", "days": 21}, {"name": "Parizer din curcan", "cat": "Curcan-Pui", "ing": "Produs fiert și afumat. *Ingrediente:* carne de curcan cu piele, sare, condimente naturale (usturoi, boia, piper, nucșoară etc.), conservant: nitrit de sodiu.", "store": "Produs refrigerat. A se păstra la 0–4 °C. A se consuma după tratament termic", "nEn": "178", "nFat": "14", "nSat": "3,5", "nCarb": "<0,5", "nSug": "<0,5", "nFib": "", "nProt": "14", "nSalt": "1,5", "days": 21}, {"name": "Parizer vită extra", "cat": "Vită", "ing": "*Ingrediente:* carne vită lucru 98%, apă, sare, *lapte* praf, fibre vegetale, usturoi, boia de ardei dulce, stabilizator (difosfat de sodiu), zaharuri (sirop de glucoză, zahăr, dextroză), potențiator de aromă (glutamat monosodic), antioxidanți (izoascorbat de sodiu și acid ascorbic), colorant (carmin), conservant (nitrit de sodiu). Poate conține urme de alergeni (*SOIA*, *MUȘTAR*, *ȚELINĂ*, *GLUTEN*).", "store": "Produs refrigerat. A se păstra la 2–8 °C, umid. 75–85%", "nEn": "233", "nFat": "19", "nSat": "7,2", "nCarb": "2,4", "nSug": "<0,5", "nFib": "", "nProt": "13", "nSalt": "1,6", "days": 21}, {"name": "Pastramă berbecuț", "cat": "Oaie", "ing": "Produs afumat natural cu rumeguș de fag. *Ingrediente:* pulpă de berbecuț, piper, sare, conservant (nitrit de sodiu). Poate conține urme de alergeni.", "store": "Produs refrigerat. A se păstra la 2–8 °C", "nEn": "170", "nFat": "7,6", "nSat": "3,4", "nCarb": "0,5", "nSug": "<0,5", "nFib": "", "nProt": "25", "nSalt": "1,8", "days": 45}, {"name": "Pastramă de pulpă curcan", "cat": "Curcan-Pui", "ing": "*Ingrediente:* pulpă superioară de curcan fără os, sare, condimente naturale (boia dulce, usturoi, cimbru, busuioc), conservant: nitrit de sodiu. Produs conservat prin sărare, fierbere și afumare. Poate conține urme de: *MUȘTAR*, *SOIA*, *SUSAN*, *ȚELINĂ*, *ALUNE*.", "store": "Produs refrigerat. A se păstra la 2–6 °C, umiditate 70–80%", "nEn": "119", "nFat": "5,7", "nSat": "1,5", "nCarb": "<0,5", "nSug": "<0,5", "nFib": "", "nProt": "17", "nSalt": "1,8", "days": 45}, {"name": "Pastramă de vită – capac", "cat": "Vită", "ing": "*Ingrediente:* carne de vită (RO), apă, sare, zaharuri (dextroză, zahăr), potențiator de aromă (glutamat monosodic), antioxidant (ascorbat de sodiu), extract de condimente, arome naturale, conservant (nitrit de sodiu).", "store": "Produs refrigerat. A se păstra la 4–8 °C", "nEn": "132", "nFat": "2,0", "nSat": "0,9", "nCarb": "<0,5", "nSug": "<0,5", "nFib": "", "nProt": "28", "nSalt": "1,4", "days": 45}, {"name": "Pastramă de vită – nucă", "cat": "Vită", "ing": "*Ingrediente:* carne de vită (RO), apă, sare, zaharuri (dextroză, zahăr), potențiator de aromă (glutamat monosodic), antioxidant (ascorbat de sodiu), extract de condimente, arome naturale, conservant (nitrit de sodiu).", "store": "Produs refrigerat. A se păstra la 4–8 °C", "nEn": "132", "nFat": "2,0", "nSat": "0,9", "nCarb": "<0,5", "nSug": "<0,5", "nFib": "", "nProt": "28", "nSalt": "1,4", "days": 45}, {"name": "Pastramă de vită – rasol alb", "cat": "Vită", "ing": "*Ingrediente:* carne de vită (RO), apă, sare, zaharuri (dextroză, zahăr), potențiator de aromă (glutamat monosodic), antioxidant (ascorbat de sodiu), extract de condimente, arome naturale, conservant (nitrit de sodiu).", "store": "Produs refrigerat. A se păstra la 4–8 °C", "nEn": "132", "nFat": "2,0", "nSat": "0,9", "nCarb": "<0,5", "nSug": "<0,5", "nFib": "", "nProt": "28", "nSalt": "1,4", "days": 45}, {"name": "Pastramă din piept de curcan", "cat": "Curcan-Pui", "ing": "*Ingrediente:* piept de curcan, sare, condimente naturale, conservant: nitrit de sodiu. Produs conservat prin sărare, fierbere și afumare.", "store": "Produs refrigerat. A se păstra la 2–7 °C, umiditate 70–80%", "nEn": "119", "nFat": "5,7", "nSat": "1,5", "nCarb": "<0,5", "nSug": "<0,5", "nFib": "", "nProt": "17", "nSalt": "1,8", "days": 45}, {"name": "Pastramă din piept de pui", "cat": "Curcan-Pui", "ing": "*Ingrediente:* piept de pui, sare, condimente naturale, conservant: nitrit de sodiu. Produs conservat prin sărare, fierbere și afumare.", "store": "Produs refrigerat. A se păstra la 2–7 °C, umiditate 70–80%", "nEn": "100", "nFat": "2,0", "nSat": "0,6", "nCarb": "0,5", "nSug": "<0,5", "nFib": "", "nProt": "20", "nSalt": "2,0", "days": 45}, {"name": "Pastramă mânzat", "cat": "Vită", "ing": "Produs afumat natural cu rumeguș de fag. *Ingrediente:* pulpă de mânzat, piper, sare, conservant (nitrit de sodiu). Poate conține urme de alergeni.", "store": "Produs refrigerat. A se păstra la 2–8 °C", "nEn": "139", "nFat": "5,8", "nSat": "2,4", "nCarb": "<0,5", "nSug": "<0,5", "nFib": "", "nProt": "22", "nSalt": "1,8", "days": 45}, {"name": "Pate de vită", "cat": "Vită", "ing": "*Ingrediente:* ficat de vită, organe de vită (limbă de vită, inimă de vită), carne vită lucru, spată vită (RO), apă, sare, condimente și extracte de condimente (ceapă prăjită, ceapă verde, fulgi de ardei roșu), antioxidanți, zaharuri, arome naturale, conservant (nitrit de sodiu).", "store": "Produs refrigerat. A se păstra la 4–8 °C", "nEn": "200", "nFat": "14", "nSat": "5,0", "nCarb": "<0,5", "nSug": "<0,5", "nFib": "", "nProt": "18", "nSalt": "1,4", "days": ""}, {"name": "Pateu de curcan", "cat": "Curcan-Pui", "ing": "Produs fiert. *Ingrediente:* ficat de curcan 40%, carne de curcan cu piele (RO), sare, amestec de condimente, conservant: nitrit de sodiu. Poate conține urme de: *soia*, *lactoză*, *ou*, *muștar* și *țelină*.", "store": "Produs refrigerat. A se păstra la 0–4 °C", "nEn": "275", "nFat": "24", "nSat": "6,6", "nCarb": "0,8", "nSug": "<0,5", "nFib": "", "nProt": "13", "nSalt": "1,3", "days": ""}, {"name": "Pateu Poiana", "cat": "Curcan-Pui", "ing": "Produs fiert. *Ingrediente:* ficat de curcan 40%, carne de curcan cu piele (RO), sare, amestec de condimente, conservant: nitrit de sodiu. Poate conține urme de: *soia*, *lactoză*, *ou*, *muștar* și *țelină*.", "store": "Produs refrigerat. A se păstra la 0–4 °C", "nEn": "275", "nFat": "24", "nSat": "6,6", "nCarb": "0,8", "nSug": "<0,5", "nFib": "", "nProt": "13", "nSalt": "1,3", "days": ""}, {"name": "Salam crud uscat vită", "cat": "Vită", "ing": "Produs crud uscat. *Ingrediente:* pulpă vită fasonată 75% (RO), seu vită 25%, sare, piper, amestec de condimente naturale, conservant (E250).", "store": "Produs crud uscat. A se păstra la 4–8 °C", "nEn": "326", "nFat": "23", "nSat": "7,1", "nCarb": "1,4", "nSug": "1,4", "nFib": "", "nProt": "28", "nSalt": "max 6", "days": 30}, {"name": "Salam crustă piper", "cat": "Vită", "ing": "Produs fiert și afumat natural în membrană comestibilă din piper. *Ingrediente:* carne vită 98%, sare, piper, zahăr, usturoi granulat, ienibahar, conservant (nitrit de sodiu), monoglutamat, stabilizator polifosfat. Poate conține urme de alergeni.", "store": "Produs refrigerat. A se păstra la 0–4 °C", "nEn": "301", "nFat": "26", "nSat": "11", "nCarb": "1,0", "nSug": "0,7", "nFib": "", "nProt": "16", "nSalt": "1,8", "days": 30}, {"name": "Salam de curcan", "cat": "Curcan-Pui", "ing": "*Ingrediente:* piept curcan, pulpă curcan, pulpă pui, sare, condimente naturale, conservant: nitrit de sodiu. Produs conservat prin sărare, fierbere și afumare.", "store": "Produs refrigerat. A se păstra la 2–6 °C, umiditate 70–80%", "nEn": "249", "nFat": "21", "nSat": "7,7", "nCarb": "1,1", "nSug": "0,7", "nFib": "", "nProt": "14", "nSalt": "2,3", "days": 30}, {"name": "Salam de vară", "cat": "Vită", "ing": "*Ingrediente:* carne vită lucru 98%, apă, usturoi, piper, di- și trifosfat de sodiu, dextroză, zahăr, acid ascorbic, hidrolizat proteic vegetal, arome, colorant, nitrit de sodiu.", "store": "Produs refrigerat. A se păstra la 2–4 °C, umid. 75–85%", "nEn": "199", "nFat": "15", "nSat": "6,2", "nCarb": "0,5", "nSug": "<0,5", "nFib": "", "nProt": "16", "nSalt": "1,7", "days": 30}, {"name": "Salam demisec", "cat": "Vită", "ing": "Produs fiert și afumat. *Ingrediente:* carne de vită Angus, seu de vită, proteină animală, fibră vegetală, condimente, conservant: nitrit de sodiu, zaharuri, antioxidant E300, E316, GDL, colorant E120, arome. Produs ambalat în membrană necomestibilă.", "store": "Produs refrigerat. A se păstra la 0–4 °C", "nEn": "454", "nFat": "39", "nSat": "20", "nCarb": "3,2", "nSug": "<0,5", "nFib": "", "nProt": "22", "nSalt": "2,0", "days": 30}, {"name": "Salam măcelăresc în crustă de ierburi italiene", "cat": "Curcan-Pui", "ing": "Produs fiert. *Ingrediente:* pulpă curcan, piept curcan (RO), sare, dextroză, condimente naturale, ierburi aromate (0,1%), conservant: nitrit de sodiu. Poate conține urme de: *soia*, *lactoză*, *ou*, *muștar* și *țelină*.", "store": "Produs refrigerat. A se păstra la 0–4 °C", "nEn": "117", "nFat": "3,0", "nSat": "0,8", "nCarb": "0,7", "nSug": "<0,5", "nFib": "", "nProt": "22", "nSalt": "2,0", "days": 30}, {"name": "Salam măcelăresc", "cat": "Curcan-Pui", "ing": "Produs fiert. *Ingrediente:* pulpă curcan, piept curcan (RO), sare, dextroză, condimente naturale (conține făină de *MUȘTAR*), lămâie și curry 0,15%, conservant: nitrit de sodiu. Poate conține urme de: *soia*, *lactoză*, *ou*, *muștar* și *țelină*.", "store": "Produs refrigerat. A se păstra la 0–4 °C", "nEn": "118", "nFat": "3,1", "nSat": "0,8", "nCarb": "0,7", "nSug": "0,5", "nFib": "", "nProt": "22", "nSalt": "2,0", "days": 30}, {"name": "Salam Select Vânat", "cat": "Vânat", "ing": "Produs din carne copt și afumat la cald cu esență de lemn tare (de fag), în membrană naturală comestibilă. *Ingrediente:* carne de cerb (RO), apă, sare, condimente și extracte de condimente (usturoi), stabilizator (difosfat de sodiu), fibre vegetale, zaharuri (dextroză), antioxidant (acid ascorbic), potențiator de aromă (glutamat monosodic), arome, arome naturale, conservant (nitrit de sodiu).", "store": "Produs refrigerat. A se păstra la 2–8 °C. A se consuma în max. 3 zile (72 ore) de la deschiderea ambalajului", "nEn": "221", "nFat": "15", "nSat": "5,7", "nCarb": "0,5", "nSug": "<0,5", "nFib": "", "nProt": "21", "nSalt": "1,7", "days": 30}, {"name": "Salam Select", "cat": "Vită", "ing": "Înveliș: membrană celulozică (faser). *Ingrediente:* carne vită (RO), carne oaie, seu vită, apă, condimente naturale și extracte de condimente, stabilizator (difosfat de sodiu), fibre vegetale, zaharuri (dextroză), antioxidanți (acid ascorbic), potențiator de aromă (glutamat monosodic), arome naturale, conservant (sare nitrit).", "store": "Produs refrigerat. A se păstra la 2–6 °C", "nEn": "209", "nFat": "15", "nSat": "5,7", "nCarb": "0,5", "nSug": "<0,5", "nFib": "", "nProt": "18", "nSalt": "1,7", "days": 30}, {"name": "Salam Victoria vită", "cat": "Vită", "ing": "*Ingrediente:* pulpă vită, carne vită (RO), apă, zaharuri (dextroză, glucoză), stabilizatori (trifosfat de sodiu), proteină vegetală, fibre vegetale, arome naturale, antioxidant (ascorbat de sodiu), extract de condimente, conservant (nitrit de sodiu).", "store": "Produs refrigerat. A se păstra la 4–8 °C", "nEn": "132", "nFat": "4,5", "nSat": "1,7", "nCarb": "4,8", "nSug": "<0,5", "nFib": "", "nProt": "18", "nSalt": "1,6", "days": 30}, {"name": "Sloi (Kavurma) vită", "cat": "Vită", "ing": "Produs din carne fiartă conform S.F. nr. 40/2023. *Ingrediente:* carne de vită fiartă (RO), apă, sare, condimente naturale (usturoi, piper alb, enibahar, coriandru, cimbru, ardei gras), conservant (nitrit de sodiu). Produs într-o fabrică în care se utilizează: *soia*, *lactoză (lapte)*, *țelină*, *muștar* pulbere, *gluten*.", "store": "Produs refrigerat. A se păstra la 2–8 °C", "nEn": "135", "nFat": "8,3", "nSat": "3,2", "nCarb": "2,0", "nSug": "<0,5", "nFib": "", "nProt": "13", "nSalt": "1,8", "days": 30}, {"name": "Sloi (Kavurma) oaie", "cat": "Oaie", "ing": "Produs din carne fiartă conform S.F. nr. 40/2023. *Ingrediente:* carne de oaie fiartă (RO), apă, sare, condimente naturale (usturoi, piper alb, enibahar, coriandru, cimbru, ardei gras), conservant (nitrit de sodiu). Produs într-o fabrică în care se utilizează: *soia*, *lactoză (lapte)*, *țelină*, *muștar* pulbere, *gluten*.", "store": "Produs refrigerat. A se păstra la 2–8 °C", "nEn": "135", "nFat": "8,3", "nSat": "3,2", "nCarb": "2,0", "nSug": "<0,5", "nFib": "", "nProt": "13", "nSalt": "1,8", "days": 30}, {"name": "Șuncă Domino", "cat": "Curcan-Pui", "ing": "Produs fiert și afumat. *Ingrediente:* piept și pulpă de curcan dezosate, fără piele (RO), sare, condimente naturale, conservant: nitrit de sodiu. Poate conține urme de: *soia*, *lactoză*, *ou*, *muștar* și *țelină*.", "store": "Produs refrigerat. A se păstra la 0–4 °C", "nEn": "98", "nFat": "1,0", "nSat": "0,3", "nCarb": "0,5", "nSug": "<0,5", "nFib": "", "nProt": "22", "nSalt": "2,1", "days": 30}, {"name": "Șuncă Remy", "cat": "Curcan-Pui", "ing": "Produs fiert și afumat. *Ingrediente:* pulpă de curcan fără piele (RO), sare, condimente naturale (usturoi, boia, piper), conservant: nitrit de sodiu. Poate conține urme de: *soia*, *lactoză*, *ou*, *muștar* și *țelină*.", "store": "Produs refrigerat. A se păstra la 0–4 °C", "nEn": "113", "nFat": "5,3", "nSat": "1,4", "nCarb": "<0,5", "nSug": "<0,5", "nFib": "", "nProt": "16", "nSalt": "1,9", "days": 30}, {"name": "Șuncă vită", "cat": "Vită", "ing": "*Ingrediente:* pulpă vită (RO), apă, zaharuri (dextroză, glucoză), stabilizator (trifosfat de sodiu), fibre vegetale, arome naturale, antioxidant (ascorbat de sodiu), potențiator de aromă (glutamat monosodic), extract de condimente, conservant (sare nitrit).", "store": "Produs refrigerat. A se păstra la 2–6 °C", "nEn": "112", "nFat": "4,5", "nSat": "1,7", "nCarb": "4,8", "nSug": "<0,5", "nFib": "", "nProt": "13", "nSalt": "1,6", "days": 30}, {"name": "Tobă de curcan Poiana", "cat": "Curcan-Pui", "ing": "Produs fiert. *Ingrediente:* piept de curcan min. 25% și pulpă curcan min. 65%, fără piele (RO), sare, gelatină de vită, usturoi, piper, conservant: nitrit de sodiu. Membrană naturală de vită. Poate conține urme de: *soia*, *lactoză*, *ou*, *muștar* și *țelină*.", "store": "Produs refrigerat. A se păstra la 0–4 °C", "nEn": "117", "nFat": "5,5", "nSat": "1,4", "nCarb": "0,8", "nSug": "<0,5", "nFib": "", "nProt": "16", "nSalt": "2,7", "days": 21}, {"name": "Tobă vită", "cat": "Vită", "ing": "Produs din carne zvântat și afumat la cald cu esență de lemn tare de fag, în membrană necomestibilă. *Ingrediente:* pulpă vită, limbă vită, oase vită cu colagen, apă, sare, gelatină alimentară de vită, usturoi, piper alb, nitrit de sodiu. Produs într-o fabrică unde se utilizează *soia*, *lactoză*, *țelină*, *muștar*, *gluten*.", "store": "Produs refrigerat. A se păstra la 2–8 °C", "nEn": "135", "nFat": "8,3", "nSat": "3,2", "nCarb": "2,0", "nSug": "<0,5", "nFib": "", "nProt": "13", "nSalt": "1,8", "days": 21}, {"name": "Virșli vită, oaie și capră", "cat": "Vită", "ing": "*Ingrediente:* carne de vită, carne de capră, carne de oaie (RO), apă, sare, condimente (boia de ardei dulce, usturoi, cimbru, chilli), antioxidant (acid ascorbic, izoascorbat de sodiu), conservant (nitrit de sodiu).", "store": "Produs refrigerat. A se păstra la 4–8 °C", "nEn": "182", "nFat": "12", "nSat": "4,0", "nCarb": "0,5", "nSug": "<0,5", "nFib": "", "nProt": "18", "nSalt": "1,8", "days": 21}, {"name": "Virșli", "cat": "Vită", "ing": "Produs afumat cu peleți din lemn de esență tare, în membrană naturală comestibilă de oaie. Ambalat în vid. *Ingrediente:* carne vită lucru, carne berbecuț lucru, apă, sare, boia dulce, boia iute, usturoi, piper. Poate conține urme de alergeni (*GLUTEN*, *SOIA*, *MUȘTAR*, *LACTOZĂ*).", "store": "Produs refrigerat. A se păstra la 0–4 °C", "nEn": "255", "nFat": "23", "nSat": "9,8", "nCarb": "<0,5", "nSug": "<0,5", "nFib": "", "nProt": "11", "nSalt": "1,8", "days": 21}];
+const uid=()=>Math.random().toString(36).slice(2,10);
+const defaults=()=>({
+  settings:{w:60,h:58,pad:2,font:7,min:3.6,footer:'Produs pentru S.C. Bastet Trading SRL\nTel: +40 766 059 959 · Str. Popa Nan nr. 119, București',lot:'',logo:true},
+  templates:PRODUSE_INITIALE.map(p=>({id:uid(),expTxt:'Expiră la:',weight:'',extra:'Nu conține carne de porc sau derivate din carne de porc',...p,days:p.days===''?'':String(p.days)})),
+  last:{}
+});
+let db;
+try{db=JSON.parse(localStorage.getItem(KEY))||defaults()}catch(e){db=defaults()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast('Nu s-a putut salva în browser!')}};
+db.templates.forEach(t=>{const m=String(t.nEn||'').match(/([\d.,]+)\s*kcal/i);if(m)t.nEn=m[1]});
+if(!db.settings.footer||db.settings.footer==='Produs pentru S.C. Bastet Trading SRL')db.settings.footer='Produs pentru S.C. Bastet Trading SRL\nTel: +40 766 059 959 · Str. Popa Nan nr. 119, București';
+if(db.nutV!==2){const NK=['nEn','nFat','nSat','nCarb','nSug','nProt','nSalt'];for(const t of db.templates){const p=PRODUSE_INITIALE.find(x=>x.name===t.name);if(p)NK.forEach(k=>t[k]=p[k])}db.nutV=2}
+save();
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rich=s=>esc(s).replace(/\*([^*]+)\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1800)};
+
+// ---- date ----
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const ro=s=>{if(!s)return'';const[y,m,d]=s.split('-');return`${d}.${m}.${y}`};
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+Number(n));return iso(d)};
+const lotFrom=(fmt,s)=>{if(!fmt||!s)return'';const d=parse(s);const start=new Date(d.getFullYear(),0,0);const doy=Math.floor((d-start)/864e5);
+  return fmt.replace(/AAAA/g,d.getFullYear()).replace(/NNN/g,String(doy).padStart(3,'0')).replace(/ZZ/g,String(d.getDate()).padStart(2,'0')).replace(/LL/g,String(d.getMonth()+1).padStart(2,'0')).replace(/AA/g,String(d.getFullYear()).slice(2))};
+
+// ---- render eticheta ----
+const unit=x=>{x=String(x??'').trim();return /\d$/.test(x)?x+' g':x};
+function labelHTML(t,v){
+  const S=db.settings;
+  const kcal=x=>{x=String(x??'').trim();if(!x)return'';const m=x.match(/([\d.,]+)\s*kcal/i);if(m)return m[1]+' kcal';return /\d$/.test(x)?x+' kcal':x};
+  const rows=[['Val. energ.',kcal(t.nEn),0],['Grăsime',unit(t.nFat),0],['-din care acizi grași',unit(t.nSat),1],['Carbohidrați',unit(t.nCarb),0],['-din care zaharuri',unit(t.nSug),1],['Proteine',unit(t.nProt),0],['Sare',unit(t.nSalt),0]];
+  const nut=`<div class="nut"><div class="h">Valori nutriționale:<br>(per 100 g)</div><div class="gap"></div>${rows.map(r=>`<div class="r${r[2]?' s':''}"><span>${esc(r[0])}</span><span>${esc(r[1])||'&nbsp;'}</span></div>`).join('')}</div>`;
+  return `<div class="lbl" style="width:${S.w}mm;height:${S.h}mm;padding:${S.pad}mm">
+    <div class="top"><div class="n">${esc(t.name)}</div>${S.logo!==false?`<div class="logo"><img src="${LOGO}" alt="Safiya"></div>`:''}</div>
+    ${t.ing?`<div class="ing">${rich(t.ing)}</div>`:''}
+    ${t.extra?`<div class="nop">${rich(t.extra)}</div>`:''}
+    ${t.store||v.weight?`<div class="st">${esc(t.store||'')}${t.store&&v.weight?' · ':''}${v.weight?'Cant. netă: '+esc(v.weight):''}</div>`:''}
+    <div class="bot${nut?'':' full'}">${nut}
+      <div class="dates">
+        <div>Produs la:<div class="box">${ro(v.prod)||'&nbsp;'}</div></div>
+        <div>${esc(t.expTxt||'Expiră la:')}<div class="box">${ro(v.exp)||'&nbsp;'}</div></div>
+        <div>Lot:<div class="box">${esc(v.lot)||'&nbsp;'}</div></div>
+      </div>
+    </div>
+    ${S.footer?`<div class="f">${rich(S.footer)}</div>`:''}
+  </div>`;
+}
+// micșorează fontul până încape tot
+const overflows=el=>{
+  const L=el.getBoundingClientRect(),cs=getComputedStyle(el),p=parseFloat(cs.paddingLeft)||0,t=.5;
+  const inside=(r,B,pad=0)=>r.right<=B.right-pad+t&&r.bottom<=B.bottom-pad+t&&r.left>=B.left+pad-t;
+  for(const c of el.children)if(!inside(c.getBoundingClientRect(),L,p))return true;
+  const kids=[...el.children];for(let i=1;i<kids.length;i++)if(kids[i].getBoundingClientRect().top<kids[i-1].getBoundingClientRect().bottom-t)return true;
+  const bot=el.querySelector('.bot');
+  if(bot){const B=bot.getBoundingClientRect();for(const c of bot.querySelectorAll('.nut,.dates,.box'))if(!inside(c.getBoundingClientRect(),B))return true;
+    const ds=[...bot.querySelectorAll('.dates>div')];for(const d of ds){const r=d.getBoundingClientRect();if(r.bottom>B.bottom+t)return true}}
+  const nut=el.querySelector('.nut');
+  if(nut){const N=nut.getBoundingClientRect();for(const r of nut.querySelectorAll('.r,.h')){const R=r.getBoundingClientRect();if(R.bottom>N.bottom-1+t)return true;
+    const sp=r.querySelectorAll('span');if(sp.length==2&&!r.classList.contains('e')){const a=sp[0].getBoundingClientRect(),b=sp[1].getBoundingClientRect();if(a.right>b.left-1||b.right>N.right-1)return true}}}
+  return false};
+function fit(el){
+  const S=db.settings;let f=+S.font;
+  el.style.fontSize=f+'pt';
+  while(overflows(el)&&f>+S.min){f-=.1;el.style.fontSize=f+'pt'}
+  if(f<+S.font){f=Math.max(+S.min,f-.25);el.style.fontSize=f+'pt'}
+  return f;
+}
+function measure(t,v){
+  const m=$('measure');m.innerHTML=labelHTML(t,v);const el=m.firstElementChild;const f=fit(el);
+  const ok=!overflows(el);m.innerHTML='';return{f,ok};
+}
+function preview(box,t,v){
+  box.innerHTML=labelHTML(t,v);const el=box.firstElementChild;fit(el);
+  const scale=Math.min(3,(box.clientWidth-40)/el.offsetWidth);
+  el.style.transform=`scale(${scale})`;box.style.height=(el.offsetHeight*scale+40)+'px';
+}
+
+// ---- printare ----
+function setPage(){const S=db.settings;$('pageStyle').textContent=`@page{size:${S.w}mm ${S.h}mm;margin:0}html,body{margin:0}`}
+function doPrint(jobs){
+  setPage();
+  let html='';let warn=[];
+  for(const j of jobs){
+    const t=db.templates.find(x=>x.id===j.tid);if(!t)continue;
+    const {f,ok}=measure(t,j);if(!ok)warn.push(t.name);
+    const one=labelHTML(t,j).replace('class="lbl" style="','class="lbl" style="font-size:'+f+'pt;');
+    html+=one.repeat(Math.max(1,+j.copies||1));
+  }
+  if(!html)return toast('Nimic de printat');
+  if(warn.length)toast('Atenție: textul nu încape complet la '+warn.join(', '));
+  $('printArea').innerHTML=html;
+  setTimeout(()=>window.print(),50);
+}
+
+// ---- view: printare ----
+let sel=null,queue=[];
+const curT=()=>db.templates.find(t=>t.id===sel);
+function drawPList(){
+  const q=norm($('search').value);const cats={};
+  db.templates.filter(t=>norm(t.name).includes(q)).sort((a,b)=>a.name.localeCompare(b.name,'ro')).forEach(t=>(cats[t.cat||'Altele']??=[]).push(t));
+  $('plist').innerHTML=Object.keys(cats).sort().map(c=>`<div class="cat">${esc(c)}</div>`+cats[c].map(t=>`<div class="item ${t.id===sel?'on':''}" data-id="${t.id}">${esc(t.name)}${!t.ing?'<span class="tag">fără ingr.</span>':t.days?`<small>${t.days} zile</small>`:''}</div>`).join('')).join('')||'<div class="hint">Niciun produs găsit.</div>';
+}
+function vals(){return{tid:sel,prod:$('fLotBlank').checked?'':$('fProd').value,exp:$('fLotBlank').checked?'':$('fExp').value,lot:$('fLotBlank').checked?'':$('fLot').value,blank:$('fLotBlank').checked,weight:$('fWeight').value,copies:+$('fCopies').value||1}}
+function refreshPrev(){
+  const t=curT();if(!t){$('prev').innerHTML='<div class="hint">Alege un produs din stânga</div>';return}
+  preview($('prev'),t,vals());
+}
+function autoFill(){
+  const t=curT();if(!t)return;const p=$('fProd').value;
+  if(t.days!==''&&t.days!=null&&p){$('fExp').value=addDays(p,t.days);$('autoHint').textContent=`Expirare calculată automat: +${t.days} zile. Lot generat din data producției. Le poți modifica manual.`}
+  else{$('autoHint').innerHTML=`<span style="color:var(--warn)">Produsul nu are valabilitate setată — completează data expirării manual (sau setează zilele în Template-uri).</span>`}
+  if(db.settings.lot)$('fLot').value=lotFrom(db.settings.lot,p);
+}
+function selectP(id){
+  sel=id;const t=curT();$('selName').textContent=t.name;$('expLbl').textContent=t.expTxt?.replace(':','')||'Data expirării';
+  $('fWeight').value=t.weight||'';$('fCopies').value=1;
+  if(!(t.days!==''&&t.days!=null))$('fExp').value=db.last.exp||'';
+  autoFill();drawPList();refreshPrev();$('fCopies').focus();$('fCopies').select();
+}
+$('plist').onclick=e=>{const it=e.target.closest('.item');if(it)selectP(it.dataset.id)};
+$('search').oninput=drawPList;
+$('search').onkeydown=e=>{if(e.key==='Enter'){const f=$('plist').querySelector('.item');if(f)selectP(f.dataset.id)}};
+{const lb=$('fLotBlank');try{lb.checked=localStorage.getItem('lotBlank')==='1'}catch(e){}
+ const dis=()=>['fProd','fExp','fLot'].forEach(i=>$(i).disabled=lb.checked);const sync=()=>{dis();try{localStorage.setItem('lotBlank',lb.checked?'1':'0')}catch(e){};refreshPrev()};lb.onchange=sync;dis()}
+$('fProd').onchange=()=>{autoFill();refreshPrev()};
+['fExp','fLot','fWeight'].forEach(i=>$(i).oninput=refreshPrev);
+function check(){
+  const v=vals();if(!sel){toast('Alege un produs');return null}
+  if(v.blank)return v;
+  if(!v.prod||!v.exp){toast('Completează data producției și expirarea');return null}
+  if(!v.lot){toast('Completează lotul sau bifează „Casete goale”');return null}
+  if(v.exp<v.prod){toast('Data expirării e înaintea producției!');return null}
+  db.last={prod:v.prod,exp:v.exp};save();return v;
+}
+$('btnPrint').onclick=()=>{const v=check();if(v)doPrint([v])};
+$('btnQueue').onclick=()=>{const v=check();if(!v)return;queue.push(v);drawQ();toast('Adăugat în listă');$('search').focus();$('search').select()};
+document.querySelectorAll('#v-print input').forEach(i=>{if(i.id!=='search')i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('btnPrint').click()}})});
+function drawQ(){
+  $('queue').innerHTML=queue.length?queue.map((j,i)=>{const t=db.templates.find(x=>x.id===j.tid);return`<div class="q"><div><b>${esc(t?.name)}</b> × ${j.copies}<small>${j.blank?'Casete goale — se completează cu pixul':`Prod ${ro(j.prod)} · Exp ${ro(j.exp)} · Lot ${esc(j.lot)}`}</small></div><button class="b d" data-i="${i}">✕</button></div>`}).join('')+`<div class="hint">Total: ${queue.reduce((a,j)=>a+j.copies,0)} etichete</div>`:'<div class="hint">Adaugă mai multe produse și printează-le pe toate deodată.</div>';
+}
+$('queue').onclick=e=>{const b=e.target.closest('button');if(b){queue.splice(+b.dataset.i,1);drawQ()}};
+$('btnClearQ').onclick=()=>{queue=[];drawQ()};
+$('btnPrintQ').onclick=()=>doPrint(queue);
+document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key==='f'&&!$('v-print').classList.contains('hide')){e.preventDefault();$('search').focus();$('search').select()}});
+
+// ---- view: templates ----
+let tsel=null;
+function drawTList(){
+  const q=norm($('tsearch').value);
+  $('tlist').innerHTML=db.templates.filter(t=>norm(t.name).includes(q)).sort((a,b)=>(a.cat||'').localeCompare(b.cat||'')||a.name.localeCompare(b.name,'ro')).map(t=>`<div class="item ${t.id===tsel?'on':''}" data-id="${t.id}">${esc(t.name)}<small>${esc(t.cat||'')}</small></div>`).join('');
+  $('cats').innerHTML=[...new Set(db.templates.map(t=>t.cat).filter(Boolean))].map(c=>`<option value="${esc(c)}">`).join('');
+}
+const fields=[['name','tName'],['cat','tCat'],['ing','tIng'],['store','tStore'],['days','tDays'],['expTxt','tExpTxt'],['weight','tWeight'],['extra','tExtra'],['nEn','nEn'],['nFat','nFat'],['nSat','nSat'],['nCarb','nCarb'],['nSug','nSug'],['nProt','nProt'],['nSalt','nSalt']];
+function formT(){const o={};fields.forEach(([k,i])=>o[k]=$(i).value.trim?$(i).value.trim():$(i).value);return o}
+function tPrev(){const p=iso(new Date());const t=formT();preview($('tprev'),t,{prod:p,exp:t.days!==''?addDays(p,t.days):p,lot:lotFrom(db.settings.lot,p)||'L-001',weight:t.weight})}
+function openT(id){tsel=id;const t=db.templates.find(x=>x.id===id);fields.forEach(([k,i])=>$(i).value=t[k]??'');$('tform').classList.remove('hide');$('tempty').classList.add('hide');drawTList();tPrev()}
+$('tlist').onclick=e=>{const it=e.target.closest('.item');if(it)openT(it.dataset.id)};
+$('tsearch').oninput=drawTList;
+fields.forEach(([,i])=>$(i).addEventListener('input',tPrev));
+$('btnNew').onclick=()=>{const n='Produs nou',cat='';const t={id:uid(),name:n,cat,ing:'',store:'Produs refrigerat. A se păstra la 2–6 °C',days:'',expTxt:'Expiră la:',weight:'',extra:'Nu conține carne de porc sau derivate din carne de porc',nEn:'',nFat:'',nSat:'',nCarb:'',nSug:'',nProt:'',nSalt:'',nFib:''};db.templates.push(t);save();openT(t.id);$('tName').select()};
+$('btnSave').onclick=()=>{const t=db.templates.find(x=>x.id===tsel);if(!t)return;const v=formT();if(!v.name)return toast('Pune o denumire');Object.assign(t,v);save();drawTList();drawPList();toast('Salvat');const{ok}=measure(t,{prod:iso(new Date()),exp:iso(new Date()),lot:'L-000000',weight:t.weight});if(!ok)toast('Salvat — dar textul e prea lung pentru etichetă, scurtează-l')};
+$('btnDup').onclick=()=>{const t=db.templates.find(x=>x.id===tsel);if(!t)return;const c={...t,id:uid(),name:t.name+' (copie)'};db.templates.push(c);save();openT(c.id)};
+let delArm=0;
+$('btnDel').onclick=()=>{if(Date.now()-delArm>3000){delArm=Date.now();toast('Apasă încă o dată ca să ștergi');return}db.templates=db.templates.filter(x=>x.id!==tsel);save();tsel=null;$('tform').classList.add('hide');$('tempty').classList.remove('hide');$('tprev').innerHTML='';drawTList();drawPList()};
+
+// ---- view: setari ----
+const sf=[['w','sW'],['h','sH'],['pad','sPad'],['font','sFont'],['min','sMin'],['footer','sFooter'],['lot','sLot']];
+function loadSet(){sf.forEach(([k,i])=>$(i).value=db.settings[k]);$('sLogo').checked=db.settings.logo!==false}
+$('btnSaveSet').onclick=()=>{sf.forEach(([k,i])=>db.settings[k]=['footer','lot'].includes(k)?$(i).value:+$(i).value);db.settings.logo=$('sLogo').checked;save();toast('Setări salvate');refreshPrev()};
+$('btnExport').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,1)],{type:'application/json'}));a.download=`etichete-kompus-backup-${iso(new Date())}.json`;a.click()};
+$('btnImport').onclick=()=>$('fileImp').click();
+$('fileImp').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(!d.templates||!d.settings)throw 0;db=d;save();loadSet();drawPList();drawTList();toast('Backup importat: '+d.templates.length+' produse')}catch(_){toast('Fișier invalid')}e.target.value=''};
+
+// ---- nav ----
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+  ['print','tpl','set'].forEach(v=>$('v-'+v).classList.toggle('hide',v!==b.dataset.v));
+  if(b.dataset.v==='print'){drawPList();refreshPrev()}
+  if(b.dataset.v==='tpl'){drawTList();if(tsel)tPrev()}
+  if(b.dataset.v==='set')loadSet();
+});
+window.addEventListener('resize',()=>{refreshPrev();if(tsel)tPrev()});
+
+// start
+$('fProd').value=iso(new Date());
+drawPList();refreshPrev();loadSet();setPage();$('search').focus();
+}
+</script>
+</body>
+</html>
