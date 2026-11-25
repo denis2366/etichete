@@ -5,6 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Etichete Safiya</title>
+<link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="styles.css">
 <style id="pageStyle"></style>
 </head>
@@ -14,6 +15,7 @@
   <nav>
     <button data-v="print" class="on">Printare</button>
     <button data-v="tpl">Template-uri</button>
+    <button data-v="hist">Istoric</button>
     <button data-v="set">Setări</button>
   </nav>
 </header>
@@ -46,6 +48,7 @@
         <button class="b big" id="btnQueue">+ Adaugă în listă</button>
         <button class="b p big" id="btnPrint">Printează acum (Enter)</button>
       </div>
+      <button class="b" id="btnPrintDlg" style="width:100%;margin-top:8px">Printează cu fereastră de dialog</button>
     </div>
     <div class="card qcol">
       <h2>Listă de printat</h2>
@@ -120,6 +123,25 @@
   </div>
 </section>
 
+<!-- ISTORIC -->
+<section id="v-hist" class="hide">
+  <div class="card">
+    <h2>Istoric printări</h2>
+    <div class="row" style="align-items:flex-end;flex-wrap:wrap">
+      <div style="min-width:150px"><label>De la</label><input type="date" id="hFrom"></div>
+      <div style="min-width:150px"><label>Până la</label><input type="date" id="hTo"></div>
+      <div style="min-width:220px;flex:2"><label>Produs</label><select id="hProd"><option value="">Toate produsele</option></select></div>
+      <div style="min-width:150px"><button class="b" id="btnHAll" style="width:100%">Toată perioada</button></div>
+      <div style="min-width:150px"><button class="b p" id="btnCsv" style="width:100%">Exportă CSV</button></div>
+    </div>
+    <div class="hint" id="hSum" style="margin:10px 0"></div>
+    <div class="hwrap"><table class="htab">
+      <thead><tr><th>Data și ora</th><th>Produs</th><th>Producție</th><th>Expirare</th><th>Lot</th><th>Etichete</th><th>Imprimantă</th></tr></thead>
+      <tbody id="hBody"></tbody>
+    </table></div>
+  </div>
+</section>
+
 <!-- SETARI -->
 <section id="v-set" class="hide">
   <div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
@@ -143,20 +165,30 @@
       <button class="b p big" id="btnSaveSet">Salvează setările</button>
     </div>
     <div class="card">
-      <h2>Backup</h2>
-      <p class="hint" style="font-size:14px">Template-urile sunt salvate în browserul acestui calculator. Fă un backup din când în când (sau ca să le muți pe alt PC).</p>
+      <h2>Imprimantă</h2>
+      <label>Imprimanta pentru etichete</label>
+      <div class="row">
+        <select id="sPrinter"></select>
+        <button class="b" id="btnPrinters" style="flex:none">Reîncarcă lista</button>
+      </div>
+      <div class="hint" id="printerHint"></div>
+      <div class="row">
+        <button class="b big" id="btnTest">Printează o etichetă de test</button>
+        <button class="b big" id="btnTestDlg">Test cu fereastră de dialog</button>
+      </div>
+      <details style="margin-top:12px">
+        <summary style="cursor:pointer;font-weight:600">Eticheta iese micșorată, rotită sau decalată?</summary>
+        <div class="hint" style="font-size:14px" id="paperHelp"></div>
+      </details>
+
+      <h2 style="margin-top:22px">Backup</h2>
+      <p class="hint" style="font-size:14px">Datele sunt salvate pe acest calculator, în fișierul <b>data.json</b>. La fiecare pornire se face automat o copie în folderul <b>backups</b> (se păstrează ultimele 30). Exportă un backup ca să muți template-urile pe alt PC. Se pot importa și backup-urile făcute cu versiunea din browser.</p>
       <div class="row">
         <button class="b big" id="btnExport">Exportă backup (.json)</button>
         <button class="b big" id="btnImport">Importă backup</button>
       </div>
+      <button class="b" id="btnFolder" style="width:100%;margin-top:8px">Deschide folderul cu date</button>
       <input type="file" id="fileImp" accept=".json" class="hide">
-      <h2 style="margin-top:22px">Setare imprimantă (o singură dată)</h2>
-      <ol class="hint" style="font-size:14px;padding-left:18px">
-        <li>Instalează driverul HPRT pentru Windows de pe site-ul HPRT.</li>
-        <li>Panou de control → Imprimante → HPRT → <i>Preferințe imprimare</i> → setează mărimea hârtiei egală cu eticheta (ex. 50 × 30 mm).</li>
-        <li>Deschide fișierul ăsta în <b>Chrome</b>. La primul print: alege imprimanta HPRT, <b>Margini: Niciuna</b>, <b>Scalare: 100%</b> / Implicit, debifează <i>Antet și subsol</i>. Chrome ține minte setările.</li>
-        <li>Opțional: pornește Chrome cu <code>--kiosk-printing</code> ca să printeze direct, fără fereastra de dialog.</li>
-      </ol>
     </div>
   </div>
 </section>
@@ -165,6 +197,7 @@
 <div id="printArea"></div>
 <div id="measure"></div>
 <div class="toast" id="toast"></div>
+<div class="modal hide" id="modal"><div class="mbox"><h2 id="mTitle"></h2><div id="mBody"></div><div class="row" style="margin-top:14px"><button class="b p big" id="mOk">Am înțeles</button></div></div></div>
 
 <script src="data.js"></script>
 <script src="util.js"></script>

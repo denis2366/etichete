@@ -8,9 +8,58 @@
   "private": true,
   "scripts": {
     "dev": "electron . --dev",
-    "start": "electron ."
+    "start": "electron .",
+    "test": "electron tests/run.js",
+    "dist": "node scripts/dist.js"
   },
   "devDependencies": {
-    "electron": "45.5.0"
+    "electron": "45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "ro.safiya.etichete",
+    "productName": "Etichete Safiya",
+    "copyright": "S.C. Bastet Trading SRL",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json",
+      "src/**/*",
+      "assets/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Etichete Safiya",
+      "artifactName": "${productName} Setup ${version}.${ext}",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "uninstallDisplayName": "Etichete Safiya",
+      "deleteAppDataOnUninstall": false,
+      "language": "1048",
+      "installerLanguages": [
+        "ro_RO"
+      ],
+      "warningsAsErrors": false
+    },
+    "publish": null
   }
 }

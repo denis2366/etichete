@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Test fit</title>
+<link rel="stylesheet" href="../src/renderer/fonts.css">
+<link rel="stylesheet" href="../src/renderer/styles.css">
+</head>
+<body>
+<div id="stage" style="position:absolute;left:0;top:0"></div>
+<script src="../src/renderer/data.js"></script>
+<script src="../src/renderer/util.js"></script>
+<script src="../src/renderer/label.js"></script>
+<script>
+// Rulează auto-fit pe toate produsele implicite, exact ca aplicația (measure + fit + overflows).
+window.runFit = async () => {
+  const sample = 'ĂÂÎȘȚăâîșț ABC abc 0123';
+  await Promise.all([400, 600, 700].map((w) => document.fonts.load(`${w} 10pt "Archivo Narrow"`, sample)));
+  const fontOk = document.fonts.check('700 10pt "Archivo Narrow"', 'Ș') && document.fonts.check('400 10pt "Archivo Narrow"', 'ț');
+  const S = { ...SETARI_IMPLICITE };
+  const stage = document.getElementById('stage');
+  const prod = '2026-11-25';
+  const scenarios = {
+    'completat': (t) => ({ prod, exp: t.days !== '' ? addDays(prod, t.days) : addDays(prod, 30), lot: 'L-251126', weight: '' }),
+    'casete goale': () => ({ prod: '', exp: '', lot: '', weight: '' }),
+    'cu cantitate netă': (t) => ({ prod, exp: addDays(prod, 30), lot: 'L-251126', weight: '250 g' }),
+  };
+  const results = [];
+  for (const p of PRODUSE_INITIALE) {
+    const t = { expTxt: 'Expiră la:', weight: '', extra: 'Nu conține carne de porc sau derivate din carne de porc', ...p, days: p.days === '' ? '' : String(p.days) };
+    for (const [sc, mk] of Object.entries(scenarios)) {
+      stage.innerHTML = labelHTML(t, mk(t), S);
+      const el = stage.firstElementChild;
+      const f = fit(el, S);
+      const over = overflows(el);
+      // verificare explicită: rândul SARE în chenarul nutrițional, chenarul în etichetă
+      const L = el.getBoundingClientRect(), N = el.querySelector('.nut').getBoundingClientRect();
+      const rows = [...el.querySelectorAll('.nut .r')], sare = rows[rows.length - 1];
+      const R = sare.getBoundingClientRect();
+      const spans = [...sare.querySelectorAll('span')].map((s) => s.getBoundingClientRect());
+      const sareOk = sare.textContent.startsWith('Sare') && R.bottom <= N.bottom + 0.5 && spans.every((s) => s.right <= N.right + 0.5)
+        && N.bottom <= L.bottom + 0.5 && N.right <= L.right + 0.5;
+      const allInside = [...el.querySelectorAll('*')].every((c) => { const r = c.getBoundingClientRect(); return r.right <= L.right + 0.5 && r.bottom <= L.bottom + 0.5 && r.left >= L.left - 0.5 && r.top >= L.top - 0.5; });
+      results.push({ name: p.name, sc, f: Math.round(f * 100) / 100, ok: !over && sareOk && allInside && f >= S.min, over, sareOk, allInside });
+    }
+  }
+  stage.innerHTML = '';
+  return { fontOk, family: getComputedStyle(document.body.appendChild(Object.assign(document.createElement('div'), { className: 'lbl' }))).fontFamily, results };
+};
+// HTML-ul de printare pentru primele N produse (identic cu doPrint din app.js)
+window.printHTML = (names) => {
+  const S = { ...SETARI_IMPLICITE };
+  const stage = document.getElementById('stage');
+  let html = '';
+  for (const n of names) {
+    const p = PRODUSE_INITIALE.find((x) => x.name === n);
+    const t = { expTxt: 'Expiră la:', weight: '', extra: 'Nu conține carne de porc sau derivate din carne de porc', ...p };
+    const v = { prod: '2026-11-25', exp: addDays('2026-11-25', p.days || 30), lot: 'L-251126', weight: '' };
+    stage.innerHTML = labelHTML(t, v, S);
+    const f = fit(stage.firstElementChild, S);
+    html += labelHTML(t, v, S).replace('class="lbl" style="', 'class="lbl" style="font-size:' + f + 'pt;');
+  }
+  stage.innerHTML = '';
+  return { html, w: S.w, h: S.h };
+};
+</script>
+</body>
+</html>

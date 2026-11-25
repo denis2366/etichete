@@ -36,7 +36,7 @@ button.b:hover{filter:brightness(.96)}
 .toast.on{opacity:1}
 
 /* ETICHETA (model Safiya) — dimensiuni în em, relative la fontul de bază */
-.lbl{background:#fff;color:#000;overflow:hidden;display:flex;flex-direction:column;font-family:"Arial Narrow","Archivo Narrow",Arial,sans-serif;line-height:1.15;text-transform:uppercase}
+.lbl{background:#fff;color:#000;overflow:hidden;display:flex;flex-direction:column;font-family:"Archivo Narrow","Arial Narrow",Arial,sans-serif;line-height:1.15;text-transform:uppercase}
 .lbl .top{display:flex;align-items:flex-start;gap:1.5mm}
 .lbl .n{flex:1;font-weight:700;font-size:1.9em;line-height:1.02;padding-top:.3mm}
 .lbl .logo{width:42%;flex:none}.lbl .logo img{width:100%;display:block}
@@ -63,3 +63,14 @@ button.b:hover{filter:brightness(.96)}
   #printArea .lbl:last-child{page-break-after:auto;break-after:auto}
 }
 #measure{position:absolute;left:-9999px;top:0}
+/* istoric */
+.hwrap{max-height:62vh;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.htab{width:100%;border-collapse:collapse;font-size:14px}
+.htab th{position:sticky;top:0;background:#f0f2ef;text-align:left;padding:7px 10px;font-weight:600}
+.htab td{padding:6px 10px;border-top:1px solid var(--line);white-space:nowrap}
+/* mesaje */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;z-index:10}
+.mbox{background:#fff;border-radius:10px;padding:18px 20px;max-width:620px;width:92%;max-height:90vh;overflow:auto}
+.mbox h2{margin:0 0 10px;font-size:17px}
+.mbox ol{padding-left:20px}.mbox li{margin:4px 0}
+.toast{z-index:20}
