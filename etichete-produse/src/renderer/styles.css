@@ -1,0 +1,65 @@
+:root{--bg:#f4f5f2;--card:#fff;--ink:#16201b;--mute:#5d6a63;--line:#d9ddd8;--acc:#0f7a4a;--acc2:#e9f5ee;--warn:#b3261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,sans-serif}
+header{display:flex;align-items:center;gap:16px;padding:12px 20px;background:var(--ink);color:#fff;flex-wrap:wrap}
+header h1{font-size:18px;margin:0 12px 0 0}
+nav button{background:transparent;color:#cfd8d3;border:0;padding:8px 14px;border-radius:6px;font:inherit;cursor:pointer}
+nav button.on{background:#fff;color:var(--ink);font-weight:600}
+main{padding:18px 20px;max-width:1400px;margin:auto}
+.grid{display:grid;grid-template-columns:300px minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:1100px){.grid{grid-template-columns:260px minmax(0,1fr)}.grid>.qcol{grid-column:1/-1}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.card h2{font-size:15px;margin:0 0 10px}
+input,textarea,select{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--acc);border-color:var(--acc)}
+textarea{min-height:90px;resize:vertical}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+button.b{font:inherit;padding:9px 14px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+button.p{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+button.d{color:var(--warn)}
+button.b:hover{filter:brightness(.96)}
+.big{font-size:17px;padding:12px 18px;width:100%;margin-top:12px}
+.list{max-height:62vh;overflow:auto;margin-top:8px}
+.item{padding:8px 10px;border-radius:6px;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+.item:hover{background:#f0f2ef}.item.on{background:var(--acc2);font-weight:600}
+.item small{color:var(--mute);font-weight:400;white-space:nowrap}
+.cat{font-size:12px;color:var(--mute);margin:10px 4px 2px;text-transform:none}
+.prev{display:flex;justify-content:center;align-items:center;background:repeating-linear-gradient(45deg,#eef0ec 0 8px,#e6e9e4 8px 16px);border-radius:8px;padding:20px;min-height:220px;overflow:auto}
+.prev .lbl{box-shadow:0 2px 10px rgba(0,0,0,.18);transform-origin:center}
+.hint{font-size:12px;color:var(--mute);margin-top:6px}
+.q{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.q div{flex:1;font-size:14px}.q small{color:var(--mute);display:block}
+.tag{display:inline-block;background:#fff4d6;color:#7a5a00;border-radius:4px;padding:1px 6px;font-size:12px}
+.hide{display:none!important}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1}
+
+/* ETICHETA (model Safiya) — dimensiuni în em, relative la fontul de bază */
+.lbl{background:#fff;color:#000;overflow:hidden;display:flex;flex-direction:column;font-family:"Arial Narrow","Archivo Narrow",Arial,sans-serif;line-height:1.15;text-transform:uppercase}
+.lbl .top{display:flex;align-items:flex-start;gap:1.5mm}
+.lbl .n{flex:1;font-weight:700;font-size:1.9em;line-height:1.02;padding-top:.3mm}
+.lbl .logo{width:42%;flex:none}.lbl .logo img{width:100%;display:block}
+.lbl .ing{margin-top:.5em}
+.lbl .ing b{font-weight:700}
+.lbl .nop{margin-top:.35em;font-weight:700}
+.lbl .st{margin-top:.25em;font-size:.95em}
+.lbl .bot{flex:1 0 auto;display:grid;grid-template-columns:52% 1fr;gap:1.6mm;margin-top:.5em}
+.lbl .bot.full{grid-template-columns:1fr}
+.lbl .nut{border:.35mm solid #000;padding:.8mm 1mm;font-size:.92em;line-height:1.2;white-space:nowrap;overflow:visible}
+.lbl .nut .h{margin-bottom:.35em}
+.lbl .nut .r{display:flex;justify-content:space-between;align-items:baseline;gap:1mm;height:1.25em;line-height:1.25em;overflow:visible}.lbl .nut .r span{flex:none}.lbl .nut .r span+span{text-transform:none}.lbl .nut .r.e{height:auto;display:block}.lbl .nut .r.e span+span{display:block;text-align:right}
+.lbl .nut .r.s{text-transform:none}.lbl .nut .gap{height:.6em}
+.lbl .dates{display:flex;flex-direction:column;justify-content:space-around;gap:.3em;text-align:center;font-size:1.08em}
+.lbl .box{border:.35mm solid #000;font-size:1.3em;font-weight:700;padding:.3mm 0;margin-top:.3mm;white-space:nowrap}
+.lbl .f{margin-top:.4em;font-size:.92em}
+
+#printArea{display:none}
+@media print{
+  body{background:#fff}
+  header,main,.toast{display:none!important}
+  #printArea{display:block}
+  #printArea .lbl{page-break-after:always;break-after:page;box-shadow:none}
+  #printArea .lbl:last-child{page-break-after:auto;break-after:auto}
+}
+#measure{position:absolute;left:-9999px;top:0}

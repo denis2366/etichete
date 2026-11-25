@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etichete Safiya</title>
+<link rel="stylesheet" href="styles.css">
+<style id="pageStyle"></style>
+</head>
+<body>
+<header>
+  <h1>Etichete Safiya</h1>
+  <nav>
+    <button data-v="print" class="on">Printare</button>
+    <button data-v="tpl">Template-uri</button>
+    <button data-v="set">Setări</button>
+  </nav>
+</header>
+
+<main>
+<!-- PRINTARE -->
+<section id="v-print">
+  <div class="grid">
+    <div class="card">
+      <h2>Produs</h2>
+      <input id="search" placeholder="Caută produs… (Ctrl+F)">
+      <div class="list" id="plist"></div>
+    </div>
+    <div class="card">
+      <h2 id="selName">Alege un produs</h2>
+      <label style="display:flex;gap:8px;align-items:center;margin:4px 0 2px;color:var(--ink);font-size:15px;font-weight:600;cursor:pointer"><input type="checkbox" id="fLotBlank" style="width:20px;height:20px"> Casete goale: data producției, expirarea și lotul le scriu cu pixul</label>
+      <div class="row">
+        <div><label>Data producției</label><input type="date" id="fProd"></div>
+        <div><label id="expLbl">Data expirării</label><input type="date" id="fExp"></div>
+      </div>
+      <div class="row">
+        <div><label>Lot</label><input id="fLot"></div>
+        <div><label>Cantitate netă (opțional)</label><input id="fWeight" placeholder="ex. 250 g"></div>
+        <div style="max-width:110px"><label>Nr. etichete</label><input type="number" id="fCopies" min="1" value="1"></div>
+      </div>
+      <div class="hint" id="autoHint"></div>
+      <label>Previzualizare</label>
+      <div class="prev" id="prev"></div>
+      <div class="row">
+        <button class="b big" id="btnQueue">+ Adaugă în listă</button>
+        <button class="b p big" id="btnPrint">Printează acum (Enter)</button>
+      </div>
+    </div>
+    <div class="card qcol">
+      <h2>Listă de printat</h2>
+      <div id="queue"><div class="hint">Adaugă mai multe produse și printează-le pe toate deodată.</div></div>
+      <div class="row">
+        <button class="b d big" id="btnClearQ">Golește</button>
+        <button class="b p big" id="btnPrintQ">Printează lista</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEMPLATES -->
+<section id="v-tpl" class="hide">
+  <div class="grid" style="grid-template-columns:300px minmax(0,1fr) minmax(0,1fr)">
+    <div class="card">
+      <h2>Template-uri</h2>
+      <button class="b p" id="btnNew" style="width:100%">+ Produs nou</button>
+      <input id="tsearch" placeholder="Caută…" style="margin-top:8px">
+      <div class="list" id="tlist"></div>
+    </div>
+    <div class="card">
+      <h2>Editare</h2>
+      <div id="tform" class="hide">
+        <div class="row">
+          <div><label>Denumire produs</label><input id="tName"></div>
+          <div style="max-width:160px"><label>Categorie</label><input id="tCat" list="cats"></div>
+        </div>
+        <datalist id="cats"></datalist>
+        <label>Ingrediente (alergenii între *steluțe* → apar îngroșați)</label>
+        <textarea id="tIng" placeholder="Ingrediente: carne de vită 80%, apă, sare, condimente, *MUȘTAR*…"></textarea>
+        <label>Condiții de păstrare</label>
+        <input id="tStore" placeholder="A se păstra la 0–4 °C">
+        <div class="row">
+          <div><label>Valabilitate (zile)</label><input type="number" id="tDays" min="0" placeholder="ex. 30"></div>
+          <div><label>Text expirare</label>
+            <select id="tExpTxt">
+              <option>Expiră la:</option>
+              <option>A se consuma până la:</option>
+              <option>A se consuma de preferință înainte de:</option>
+              <option>Data expirării:</option>
+            </select></div>
+        </div>
+        <div class="row">
+          <div><label>Cantitate netă implicită</label><input id="tWeight" placeholder="ex. 250 g (gol = nu apare)"></div>
+          <div><label>Linie îngroșată</label><input id="tExtra" placeholder="Nu conține carne de porc…"></div>
+        </div>
+        <label style="margin-top:14px;font-weight:600;color:var(--ink)">Valori nutriționale per 100 g (rândurile apar mereu; un câmp gol rămâne liber pe etichetă)</label>
+        <div class="row">
+          <div><label>Valoare energetică (kcal)</label><input id="nEn" placeholder="321"></div>
+          <div><label>Grăsime (g)</label><input id="nFat" placeholder="23"></div>
+          <div><label>– din care acizi grași (g)</label><input id="nSat" placeholder="7,1"></div>
+        </div>
+        <div class="row">
+          <div><label>Carbohidrați (g)</label><input id="nCarb" placeholder="1,4"></div>
+          <div><label>– din care zaharuri (g)</label><input id="nSug" placeholder="1,4"></div>
+          <div><label>Proteine (g)</label><input id="nProt" placeholder="28"></div>
+          <div><label>Sare (g)</label><input id="nSalt" placeholder="max 6"></div>
+        </div>
+        <div class="row">
+          <button class="b d big" id="btnDel">Șterge</button>
+          <button class="b big" id="btnDup">Duplică</button>
+          <button class="b p big" id="btnSave">Salvează</button>
+        </div>
+      </div>
+      <div id="tempty" class="hint">Alege un produs din listă sau creează unul nou.</div>
+    </div>
+    <div class="card">
+      <h2>Previzualizare</h2>
+      <div class="prev" id="tprev"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SETARI -->
+<section id="v-set" class="hide">
+  <div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+    <div class="card">
+      <h2>Eticheta</h2>
+      <div class="row">
+        <div><label>Lățime (mm)</label><input type="number" id="sW" step="1"></div>
+        <div><label>Înălțime (mm)</label><input type="number" id="sH" step="1"></div>
+        <div><label>Margine internă (mm)</label><input type="number" id="sPad" step="0.5"></div>
+      </div>
+      <div class="row">
+        <div><label>Font maxim (pt)</label><input type="number" id="sFont" step="0.5"></div>
+        <div><label>Font minim (pt)</label><input type="number" id="sMin" step="0.5"></div>
+      </div>
+      <label>Text subsol (producător / distribuitor) — apare pe toate etichetele</label>
+      <textarea id="sFooter" style="min-height:60px"></textarea>
+      <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="sLogo" style="width:auto"> Logo SAFIYA în colțul din dreapta sus</label>
+      <label>Format lot automat</label>
+      <input id="sLot">
+      <div class="hint">Coduri: <b>ZZ</b> zi, <b>LL</b> lună, <b>AA</b> an (2 cifre), <b>AAAA</b> an (4 cifre), <b>NNN</b> ziua din an. Ex: <b>L-ZZLLAA</b> → L-201126. Gol = lot manual.</div>
+      <button class="b p big" id="btnSaveSet">Salvează setările</button>
+    </div>
+    <div class="card">
+      <h2>Backup</h2>
+      <p class="hint" style="font-size:14px">Template-urile sunt salvate în browserul acestui calculator. Fă un backup din când în când (sau ca să le muți pe alt PC).</p>
+      <div class="row">
+        <button class="b big" id="btnExport">Exportă backup (.json)</button>
+        <button class="b big" id="btnImport">Importă backup</button>
+      </div>
+      <input type="file" id="fileImp" accept=".json" class="hide">
+      <h2 style="margin-top:22px">Setare imprimantă (o singură dată)</h2>
+      <ol class="hint" style="font-size:14px;padding-left:18px">
+        <li>Instalează driverul HPRT pentru Windows de pe site-ul HPRT.</li>
+        <li>Panou de control → Imprimante → HPRT → <i>Preferințe imprimare</i> → setează mărimea hârtiei egală cu eticheta (ex. 50 × 30 mm).</li>
+        <li>Deschide fișierul ăsta în <b>Chrome</b>. La primul print: alege imprimanta HPRT, <b>Margini: Niciuna</b>, <b>Scalare: 100%</b> / Implicit, debifează <i>Antet și subsol</i>. Chrome ține minte setările.</li>
+        <li>Opțional: pornește Chrome cu <code>--kiosk-printing</code> ca să printeze direct, fără fereastra de dialog.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="printArea"></div>
+<div id="measure"></div>
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script src="util.js"></script>
+<script src="label.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

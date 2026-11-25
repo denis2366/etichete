@@ -1,0 +1,16 @@
+{
+  "name": "etichete-safiya",
+  "productName": "Etichete Safiya",
+  "version": "1.0.0",
+  "description": "Etichete Safiya — printare etichete pe HPRT HD600",
+  "main": "main.js",
+  "author": "S.C. Bastet Trading SRL",
+  "private": true,
+  "scripts": {
+    "dev": "electron . --dev",
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "45.5.0"
+  }
+}
