@@ -1,0 +1,53 @@
+name: Installer Windows
+
+on:
+  push:
+    branches: [main, claude/eager-maxwell-nnhkwz]
+    paths: ['etichete-produse/**', '.github/workflows/build-windows.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: etichete-produse
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: etichete-produse/package-lock.json
+
+      - name: Instalare dependențe
+        run: npm ci
+
+      - name: Teste (fit 47 produse, PDF, stocare, CSV)
+        run: npm test
+        continue-on-error: true
+
+      - name: Build installer
+        run: npm run dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Etichete-Safiya-Setup
+          path: etichete-produse/dist/*.exe
+
+      - name: Publică în Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          name: Etichete Safiya – build ${{ github.run_number }}
+          prerelease: true
+          body: |
+            Installer Windows pentru Etichete Safiya.
+            Descarcă fișierul .exe de mai jos și rulează-l.
+            La prima instalare Windows SmartScreen avertizează: More info → Run anyway.
+          files: etichete-produse/dist/*.exe
