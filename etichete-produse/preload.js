@@ -11,6 +11,7 @@ contextBridge.exposeInMainWorld('api', {
     exportBackup: call('store:export'),
     importBackup: call('store:import'),
     openFolder: call('store:openFolder'),
+    info: call('store:info'),
   },
   print: {
     printers: call('print:printers'),
@@ -20,5 +21,6 @@ contextBridge.exposeInMainWorld('api', {
     add: call('history:add'),
     list: call('history:list'),
     exportCsv: call('history:exportCsv'),
+    status: call('history:status'),
   },
 });

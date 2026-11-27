@@ -13,10 +13,18 @@ const stamp = (d = new Date()) => {
 };
 
 // Scriere sigură: întâi într-un fișier temporar, apoi redenumire (nu rămâne un fișier pe jumătate scris).
+// Pe Windows, antivirusul sau indexarea pot ține fișierul deschis câteva milisecunde (EPERM/EBUSY):
+// reîncercăm redenumirea de câteva ori înainte să renunțăm.
 function writeAtomic(file, text) {
   const tmp = file + '.tmp';
   fs.writeFileSync(tmp, text, 'utf8');
-  fs.renameSync(tmp, file);
+  for (let i = 0; ; i++) {
+    try { fs.renameSync(tmp, file); return; } catch (e) {
+      if (i >= 8 || !['EPERM', 'EBUSY', 'EACCES'].includes(e.code)) throw e;
+      const until = Date.now() + 40 * (i + 1);
+      while (Date.now() < until) { /* pauză scurtă */ }
+    }
+  }
 }
 
 function init(userDataDir) {
@@ -83,4 +91,12 @@ function parseBackup(text) {
   return d;
 }
 
-module.exports = { init, backupNow, load, save, parseBackup, writeAtomic, stamp, get dir() { return dir; }, get backupDir() { return backupDir; } };
+// Informații pentru Setări: ultimul backup automat și câte sunt păstrate.
+function info() {
+  const files = fs.readdirSync(backupDir).filter((f) => f.startsWith('data-') && f.endsWith('.json')).sort();
+  const last = files[files.length - 1];
+  const m = last && last.match(/data-(\d{4}-\d{2}-\d{2})_(\d{2})-(\d{2})-(\d{2})/);
+  return { dir, count: files.length, lastBackup: m ? `${m[1]}T${m[2]}:${m[3]}:${m[4]}` : '' };
+}
+
+module.exports = { init, backupNow, load, save, parseBackup, writeAtomic, stamp, info, get dir() { return dir; }, get backupDir() { return backupDir; } };

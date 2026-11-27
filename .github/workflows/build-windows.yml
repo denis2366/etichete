@@ -29,7 +29,6 @@ jobs:
 
       - name: Teste (fit 47 produse, PDF, stocare, CSV)
         run: npm test
-        continue-on-error: true
 
       - name: Build installer
         run: npm run dist

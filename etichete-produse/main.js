@@ -106,6 +106,8 @@ function registerIpc() {
     }
   });
   ipcMain.handle('store:openFolder', () => shell.openPath(storage.dir));
+  ipcMain.handle('store:info', () => storage.info());
+  ipcMain.handle('history:status', () => history.status());
 
   // ---- printare ----
   ipcMain.handle('print:printers', () => printing.getPrinters(win.webContents));

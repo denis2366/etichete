@@ -40,7 +40,8 @@ async function getPrinters(webContents) {
   }
 }
 
-// Imprimanta salvată în setări; dacă lipsește, prima care conține „HPRT”.
+// Imprimanta salvată în setări; dacă lipsește (ex. backup adus de pe alt PC, driver redenumit),
+// prima care conține „HPRT”. Aplicația actualizează apoi setarea cu imprimanta folosită.
 function pickPrinter(printers, wanted) {
   if (wanted && printers.some((p) => p.name === wanted)) return wanted;
   const hprt = printers.find((p) => /hprt/i.test(p.name) || /hprt/i.test(p.displayName));
@@ -52,9 +53,6 @@ async function print(mainContents, { html, w, h, printer, silent }) {
   const deviceName = pickPrinter(printers, printer);
   if (silent && !deviceName) {
     return { ok: false, code: 'no-printer', reason: printers.length ? 'Imprimanta aleasă nu a fost găsită.' : 'Nu este instalată nicio imprimantă.' };
-  }
-  if (printer && deviceName !== printer && silent) {
-    return { ok: false, code: 'no-printer', reason: `Imprimanta „${printer}” nu mai este disponibilă.` };
   }
   let win;
   try {

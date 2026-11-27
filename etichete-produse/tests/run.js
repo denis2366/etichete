@@ -116,12 +116,31 @@ app.whenReady().then(async () => {
     fs.writeFileSync(path.join(OUT, 'istoric-exemplu.csv'), csv);
     check(csv.startsWith('﻿Data și ora;Produs;') && csv.includes('"Salam; ""Select"""') && csv.includes('25.11.2026;25.12.2026;L-1;3') && csv.includes('casete goale;casete goale;casete goale;2'),
       'CSV: BOM UTF-8, separator „;”, ghilimele, casete goale');
+    // ---------- 4. REPARAȚII DIN AUDIT ----------
+    console.log('\n4. Reparații din audit');
+    const csv2 = history.toCsv([{ ts: '2026-11-27T10:00:00', product: '=SUM(A1)', prod: '2026-11-27', exp: '2026-12-27', lot: '-12', copies: 1, printer: '' }]);
+    check(csv2.includes("'=SUM(A1)") && csv2.includes(";'-12;"), 'CSV: valorile care încep cu = + - @ rămân text în Excel');
+    fs.writeFileSync(path.join(tmp, 'history.json'), '[{"ts":"2026-11-27T10:00:00","product":"X","copies":1}');
+    fs.writeFileSync(path.join(storage.backupDir, 'history-2026-11-26_08-00-00.json'), JSON.stringify([{ ts: '2026-11-26T09:00:00', product: 'Din backup', copies: 4 }]));
+    history.init(tmp);
+    check(history.all().length === 1 && history.all()[0].product === 'Din backup' && /deteriorat/.test(history.status()),
+      'history.json stricat → nu se șterge, se reface din backup și se afișează un avertisment');
+    check(fs.readdirSync(tmp).some((f) => f.startsWith('history-stricat-')), 'fișierul stricat e păstrat deoparte');
+    storage.writeAtomic(path.join(tmp, 'x.json'), '{"a":1}');
+    storage.writeAtomic(path.join(tmp, 'x.json'), '{"a":2}');
+    check(fs.readFileSync(path.join(tmp, 'x.json'), 'utf8') === '{"a":2}', 'scriere sigură peste un fișier existent');
+    check(printing.pickPrinter([{ name: 'HPRT HD600', displayName: 'HPRT HD600' }], 'HPRT HD600 (copy 1)') === 'HPRT HD600',
+      'imprimantă salvată inexistentă (ex. din backup de pe alt PC) → se folosește HPRT-ul găsit');
+    const inf = storage.info();
+    check(inf.count >= 1 && /^\d{4}-\d{2}-\d{2}T/.test(inf.lastBackup), `informații backup: ${inf.count} păstrate, ultimul ${inf.lastBackup}`);
   } catch (e) {
     console.error(e);
     failed++;
+  } finally {
+    console.log(failed ? `\n${failed} test(e) au eșuat.` : '\nToate testele au trecut.');
+    console.log(`Rezultate în ${OUT}`);
+    // pe Windows folderul temporar poate fi încă ținut deschis de Electron: nu e o eroare de test
+    try { fs.rmSync(tmp, { recursive: true, force: true }); } catch (_) {}
+    app.exit(failed ? 1 : 0);
   }
-  console.log(failed ? `\n${failed} test(e) au eșuat.` : '\nToate testele au trecut.');
-  console.log(`Rezultate în ${OUT}`);
-  fs.rmSync(tmp, { recursive: true, force: true });
-  app.exit(failed ? 1 : 0);
 });

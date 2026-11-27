@@ -7,197 +7,217 @@
 <title>Etichete Safiya</title>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="app.css">
 <style id="pageStyle"></style>
 </head>
 <body>
-<header>
-  <h1>Etichete Safiya</h1>
-  <nav>
-    <button data-v="print" class="on">Printare</button>
-    <button data-v="tpl">Template-uri</button>
-    <button data-v="hist">Istoric</button>
-    <button data-v="set">Setări</button>
-  </nav>
-</header>
+<div id="app">
+<aside id="side" aria-label="Secțiuni">
+  <div class="brand"><img src="../../assets/safiya-bw.png" alt="SAFIYA"></div>
+  <div class="side-label">PRODUCȚIE</div>
+  <button class="nav on" data-v="print"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>Printare</button>
+  <button class="nav" data-v="hist"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Istoric</button>
+  <div class="side-label gap">BIROU</div>
+  <button class="nav small" data-v="tpl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Template-uri<span class="ncount" id="tplCount"></span></button>
+  <button class="nav small" data-v="set"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Setări</button>
+  <button class="side-foot" id="printerFoot" title="Setări imprimantă">
+    <span class="st"><span class="dot warn" id="pDot"></span><span id="pName">Imprimanta…</span></span>
+    <span id="pInfo">Se caută</span>
+  </button>
+</aside>
 
-<main>
+<main id="content">
 <!-- PRINTARE -->
-<section id="v-print">
-  <div class="grid">
-    <div class="card">
-      <h2>Produs</h2>
-      <input id="search" placeholder="Caută produs… (Ctrl+F)">
-      <div class="list" id="plist"></div>
+<section id="v-print" aria-label="Printare">
+  <div class="print-grid">
+    <div class="pick">
+      <label><span class="sr">Caută produs</span><input id="search" class="search" placeholder="Caută produs… (Ctrl+F)" autocomplete="off"></label>
+      <div class="sec-head"><span id="pickTitle">Folosite des</span><button class="link" id="btnAll"></button></div>
+      <div id="tiles" class="tiles"></div>
+      <div class="chips" id="chips"></div>
+      <div class="card queue hide" id="queue"></div>
     </div>
-    <div class="card">
-      <h2 id="selName">Alege un produs</h2>
-      <label style="display:flex;gap:8px;align-items:center;margin:4px 0 2px;color:var(--ink);font-size:15px;font-weight:600;cursor:pointer"><input type="checkbox" id="fLotBlank" style="width:20px;height:20px"> Casete goale: data producției, expirarea și lotul le scriu cu pixul</label>
-      <div class="row">
-        <div><label>Data producției</label><input type="date" id="fProd"></div>
-        <div><label id="expLbl">Data expirării</label><input type="date" id="fExp"></div>
-      </div>
-      <div class="row">
-        <div><label>Lot</label><input id="fLot"></div>
-        <div><label>Cantitate netă (opțional)</label><input id="fWeight" placeholder="ex. 250 g"></div>
-        <div style="max-width:110px"><label>Nr. etichete</label><input type="number" id="fCopies" min="1" value="1"></div>
-      </div>
-      <div class="hint" id="autoHint"></div>
-      <label>Previzualizare</label>
-      <div class="prev" id="prev"></div>
-      <div class="row">
-        <button class="b big" id="btnQueue">+ Adaugă în listă</button>
-        <button class="b p big" id="btnPrint">Printează acum (Enter)</button>
-      </div>
-      <button class="b" id="btnPrintDlg" style="width:100%;margin-top:8px">Printează cu fereastră de dialog</button>
-    </div>
-    <div class="card qcol">
-      <h2>Listă de printat</h2>
-      <div id="queue"><div class="hint">Adaugă mai multe produse și printează-le pe toate deodată.</div></div>
-      <div class="row">
-        <button class="b d big" id="btnClearQ">Golește</button>
-        <button class="b p big" id="btnPrintQ">Printează lista</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TEMPLATES -->
-<section id="v-tpl" class="hide">
-  <div class="grid" style="grid-template-columns:300px minmax(0,1fr) minmax(0,1fr)">
-    <div class="card">
-      <h2>Template-uri</h2>
-      <button class="b p" id="btnNew" style="width:100%">+ Produs nou</button>
-      <input id="tsearch" placeholder="Caută…" style="margin-top:8px">
-      <div class="list" id="tlist"></div>
-    </div>
-    <div class="card">
-      <h2>Editare</h2>
-      <div id="tform" class="hide">
-        <div class="row">
-          <div><label>Denumire produs</label><input id="tName"></div>
-          <div style="max-width:160px"><label>Categorie</label><input id="tCat" list="cats"></div>
+    <section class="card panel" id="panel" aria-label="Produsul ales">
+      <div id="panelEmpty" class="empty">Alege un produs din stânga sau caută-l după primele litere.</div>
+      <div id="panelBody" class="hide" style="display:flex;flex-direction:column;gap:16px">
+        <div class="p-top">
+          <div style="flex:1;min-width:0">
+            <div class="p-cat" id="selCat"></div>
+            <h1 id="selName"></h1>
+            <button class="link" id="btnZoom" style="margin-top:6px">Mărește eticheta</button>
+          </div>
+          <div class="thumb" id="thumb" role="button" tabindex="0" aria-label="Mărește eticheta"></div>
         </div>
-        <datalist id="cats"></datalist>
-        <label>Ingrediente (alergenii între *steluțe* → apar îngroșați)</label>
-        <textarea id="tIng" placeholder="Ingrediente: carne de vită 80%, apă, sare, condimente, *MUȘTAR*…"></textarea>
-        <label>Condiții de păstrare</label>
-        <input id="tStore" placeholder="A se păstra la 0–4 °C">
-        <div class="row">
-          <div><label>Valabilitate (zile)</label><input type="number" id="tDays" min="0" placeholder="ex. 30"></div>
-          <div><label>Text expirare</label>
-            <select id="tExpTxt">
-              <option>Expiră la:</option>
-              <option>A se consuma până la:</option>
-              <option>A se consuma de preferință înainte de:</option>
-              <option>Data expirării:</option>
-            </select></div>
+        <div class="note hide" id="autoHint"></div>
+        <div class="vals">
+          <label class="vfield" id="vfProd">Produs la<input type="date" id="fProd"></label>
+          <label class="vfield" id="vfExp"><span><span id="expLbl">Expiră la</span> <span id="expPlus"></span></span><input type="date" id="fExp"></label>
+          <label class="vfield" id="vfLot">Lot<input id="fLot" autocomplete="off"></label>
         </div>
-        <div class="row">
-          <div><label>Cantitate netă implicită</label><input id="tWeight" placeholder="ex. 250 g (gol = nu apare)"></div>
-          <div><label>Linie îngroșată</label><input id="tExtra" placeholder="Nu conține carne de porc…"></div>
+        <div class="err-msg hide" id="valErr" role="alert"></div>
+        <div class="count-row">
+          <span class="lbltext">Câte etichete?</span>
+          <button class="step" id="cMinus" aria-label="Mai puține">−</button>
+          <input class="count" id="fCopies" inputmode="numeric" value="1" aria-label="Număr de etichete">
+          <button class="step" id="cPlus" aria-label="Mai multe">+</button>
         </div>
-        <label style="margin-top:14px;font-weight:600;color:var(--ink)">Valori nutriționale per 100 g (rândurile apar mereu; un câmp gol rămâne liber pe etichetă)</label>
-        <div class="row">
-          <div><label>Valoare energetică (kcal)</label><input id="nEn" placeholder="321"></div>
-          <div><label>Grăsime (g)</label><input id="nFat" placeholder="23"></div>
-          <div><label>– din care acizi grași (g)</label><input id="nSat" placeholder="7,1"></div>
+        <div class="quick">
+          <button class="btn" data-n="10">10</button>
+          <button class="btn" data-n="20">20</button>
+          <button class="btn" data-n="50">50</button>
+          <button class="btn wide" id="fLotBlank" aria-pressed="false" title="Lasă casetele PRODUS LA / EXPIRĂ LA / LOT libere, pentru pix">Casete goale</button>
         </div>
-        <div class="row">
-          <div><label>Carbohidrați (g)</label><input id="nCarb" placeholder="1,4"></div>
-          <div><label>– din care zaharuri (g)</label><input id="nSug" placeholder="1,4"></div>
-          <div><label>Proteine (g)</label><input id="nProt" placeholder="28"></div>
-          <div><label>Sare (g)</label><input id="nSalt" placeholder="max 6"></div>
-        </div>
-        <div class="row">
-          <button class="b d big" id="btnDel">Șterge</button>
-          <button class="b big" id="btnDup">Duplică</button>
-          <button class="b p big" id="btnSave">Salvează</button>
+        <label class="weight">Cantitate netă (opțional)<input class="in" id="fWeight" placeholder="ex. 250 g" autocomplete="off"></label>
+        <button class="big-print" id="btnPrint"></button>
+        <div class="p-foot">
+          <button class="btn ghost sm" id="btnQueue">+ Adaugă în listă</button>
+          <button class="link" id="btnPrintDlg">Cu fereastră de dialog…</button>
         </div>
       </div>
-      <div id="tempty" class="hint">Alege un produs din listă sau creează unul nou.</div>
-    </div>
-    <div class="card">
-      <h2>Previzualizare</h2>
-      <div class="prev" id="tprev"></div>
-    </div>
+    </section>
   </div>
 </section>
 
 <!-- ISTORIC -->
-<section id="v-hist" class="hide">
-  <div class="card">
-    <h2>Istoric printări</h2>
-    <div class="row" style="align-items:flex-end;flex-wrap:wrap">
-      <div style="min-width:150px"><label>De la</label><input type="date" id="hFrom"></div>
-      <div style="min-width:150px"><label>Până la</label><input type="date" id="hTo"></div>
-      <div style="min-width:220px;flex:2"><label>Produs</label><select id="hProd"><option value="">Toate produsele</option></select></div>
-      <div style="min-width:150px"><button class="b" id="btnHAll" style="width:100%">Toată perioada</button></div>
-      <div style="min-width:150px"><button class="b p" id="btnCsv" style="width:100%">Exportă CSV</button></div>
+<section id="v-hist" class="hide" aria-label="Istoric">
+  <div class="view-head">
+    <h1>Istoric</h1>
+    <button class="btn primary sm" id="btnCsv"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Exportă CSV</button>
+  </div>
+  <div class="filters">
+    <div class="seg" id="hSeg" role="group" aria-label="Perioadă">
+      <button data-r="today">Azi</button><button data-r="7">7 zile</button><button data-r="30">30 de zile</button><button data-r="all">Tot</button>
     </div>
-    <div class="hint" id="hSum" style="margin:10px 0"></div>
-    <div class="hwrap"><table class="htab">
-      <thead><tr><th>Data și ora</th><th>Produs</th><th>Producție</th><th>Expirare</th><th>Lot</th><th>Etichete</th><th>Imprimantă</th></tr></thead>
+    <label>De la<input type="date" class="in" id="hFrom"></label>
+    <label>până la<input type="date" class="in" id="hTo"></label>
+    <label>Produs<select class="in" id="hProd"><option value="">Toate produsele</option></select></label>
+  </div>
+  <div class="stats" id="hStats"></div>
+  <div class="card tablewrap">
+    <table class="t">
+      <thead><tr><th>Data și ora</th><th>Produs</th><th>Producție</th><th>Expirare</th><th>Lot</th><th style="text-align:right">Etichete</th><th>Imprimantă</th></tr></thead>
       <tbody id="hBody"></tbody>
-    </table></div>
+    </table>
+  </div>
+  <div class="hint" id="hSum" style="margin-top:10px"></div>
+</section>
+
+<!-- TEMPLATE-URI -->
+<section id="v-tpl" class="hide" aria-label="Template-uri">
+  <div class="view-head">
+    <h1>Template-uri</h1>
+    <button class="btn primary sm" id="btnNew">+ Produs nou</button>
+  </div>
+  <div class="tpl-grid">
+    <div class="card tpl-list">
+      <label><span class="sr">Caută template</span><input class="in" id="tsearch" placeholder="Caută…" autocomplete="off"></label>
+      <div class="items" id="tlist"></div>
+    </div>
+    <div class="tpl-main">
+    <div class="card tpl-form">
+      <div id="tempty" class="empty">Alege un produs din listă sau creează unul nou.</div>
+      <div id="tform" class="hide" style="display:flex;flex-direction:column;gap:12px">
+        <div class="row">
+          <label class="fl" style="flex:2">Denumire produs<input class="in" id="tName"></label>
+          <label class="fl">Categorie<input class="in" id="tCat" list="cats"></label>
+        </div>
+        <datalist id="cats"></datalist>
+        <label class="fl">Ingrediente — alergenii între *steluțe* apar îngroșați<textarea class="in" id="tIng" placeholder="Ingrediente: carne de vită 80%, apă, sare, condimente, *MUȘTAR*…"></textarea></label>
+        <label class="fl">Condiții de păstrare<input class="in" id="tStore" placeholder="A se păstra la 0–4 °C"></label>
+        <div class="row">
+          <label class="fl">Valabilitate (zile)<input class="in" type="number" id="tDays" min="0" placeholder="ex. 30"></label>
+          <label class="fl">Text expirare<select class="in" id="tExpTxt"><option>Expiră la:</option><option>A se consuma până la:</option><option>A se consuma de preferință înainte de:</option><option>Data expirării:</option></select></label>
+          <label class="fl">Cantitate netă implicită<input class="in" id="tWeight" placeholder="gol = nu apare"></label>
+        </div>
+        <label class="fl">Linie îngroșată<input class="in" id="tExtra" placeholder="Nu conține carne de porc…"></label>
+        <div class="hint" style="font-weight:600;color:var(--ink)">Valori nutriționale per 100 g <span class="muted" style="font-weight:400">— rândurile apar mereu; un câmp gol rămâne liber</span></div>
+        <div class="nut-grid">
+          <label class="fl">Energie (kcal)<input class="in" id="nEn"></label>
+          <label class="fl">Grăsime (g)<input class="in" id="nFat"></label>
+          <label class="fl">– acizi grași (g)<input class="in" id="nSat"></label>
+          <label class="fl">Carbohidrați (g)<input class="in" id="nCarb"></label>
+          <label class="fl">– zaharuri (g)<input class="in" id="nSug"></label>
+          <label class="fl">Proteine (g)<input class="in" id="nProt"></label>
+          <label class="fl">Sare (g)<input class="in" id="nSalt"></label>
+        </div>
+        <div class="actions">
+          <button class="btn danger sm" id="btnDel">Șterge</button>
+          <button class="btn sm" id="btnDup">Duplică</button>
+          <button class="btn primary sm" id="btnSave">Salvează</button>
+        </div>
+      </div>
+    </div>
+    <div class="card tpl-prev">
+      <h2>Previzualizare</h2>
+      <div class="prev" id="tprev"></div>
+      <div class="hint" id="tfit"></div>
+    </div>
+    </div>
   </div>
 </section>
 
-<!-- SETARI -->
-<section id="v-set" class="hide">
-  <div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
-    <div class="card">
-      <h2>Eticheta</h2>
-      <div class="row">
-        <div><label>Lățime (mm)</label><input type="number" id="sW" step="1"></div>
-        <div><label>Înălțime (mm)</label><input type="number" id="sH" step="1"></div>
-        <div><label>Margine internă (mm)</label><input type="number" id="sPad" step="0.5"></div>
-      </div>
-      <div class="row">
-        <div><label>Font maxim (pt)</label><input type="number" id="sFont" step="0.5"></div>
-        <div><label>Font minim (pt)</label><input type="number" id="sMin" step="0.5"></div>
-      </div>
-      <label>Text subsol (producător / distribuitor) — apare pe toate etichetele</label>
-      <textarea id="sFooter" style="min-height:60px"></textarea>
-      <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="sLogo" style="width:auto"> Logo SAFIYA în colțul din dreapta sus</label>
-      <label>Format lot automat</label>
-      <input id="sLot">
-      <div class="hint">Coduri: <b>ZZ</b> zi, <b>LL</b> lună, <b>AA</b> an (2 cifre), <b>AAAA</b> an (4 cifre), <b>NNN</b> ziua din an. Ex: <b>L-ZZLLAA</b> → L-201126. Gol = lot manual.</div>
-      <button class="b p big" id="btnSaveSet">Salvează setările</button>
+<!-- SETĂRI -->
+<section id="v-set" class="hide" aria-label="Setări">
+  <div class="view-head">
+    <h1>Setări</h1>
+    <span class="saved" id="savedInd"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#34c759" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Modificările se salvează automat</span>
+  </div>
+  <div class="set-grid">
+    <div class="set-col">
+      <section>
+        <h2 class="group-h">IMPRIMANTĂ</h2>
+        <div class="card group">
+          <div class="gr"><label for="sPrinter">Imprimantă</label><span style="display:flex;gap:8px;align-items:center"><select class="in" id="sPrinter" style="width:auto;max-width:260px"></select><button class="btn sm" id="btnPrinters" title="Reîncarcă lista">↻</button></span></div>
+          <div class="gr"><span>Stare</span><span id="printerHint" class="muted" style="text-align:right"></span></div>
+          <div class="gr" style="justify-content:flex-start;flex-wrap:wrap;gap:8px"><button class="btn tint sm" id="btnTest">Printează eticheta de test</button><button class="btn sm" id="btnTestDlg">Test cu dialog</button></div>
+          <div class="gr col"><details class="help"><summary>Eticheta iese micșorată, rotită sau decalată?</summary><div class="hint" id="paperHelp"></div></details></div>
+        </div>
+      </section>
+      <section>
+        <h2 class="group-h">ETICHETA</h2>
+        <div class="card group">
+          <div class="gr"><label for="sW">Lățime</label><span class="unit"><input class="in num" id="sW" inputmode="decimal">mm</span></div>
+          <div class="gr"><label for="sH">Înălțime</label><span class="unit"><input class="in num" id="sH" inputmode="decimal">mm</span></div>
+          <div class="gr"><label for="sPad">Margine internă</label><span class="unit"><input class="in num" id="sPad" inputmode="decimal">mm</span></div>
+          <div class="gr"><label for="sFont">Font maxim / minim</label><span class="unit"><input class="in num" id="sFont" inputmode="decimal" aria-label="Font maxim"><input class="in num" id="sMin" inputmode="decimal" aria-label="Font minim">pt</span></div>
+          <div class="gr"><label for="sLogo">Logo SAFIYA în colțul din dreapta sus</label><input type="checkbox" class="switch" id="sLogo"></div>
+          <div class="err-msg hide" id="setErr" role="alert" style="padding:0 16px 10px"></div>
+        </div>
+      </section>
     </div>
-    <div class="card">
-      <h2>Imprimantă</h2>
-      <label>Imprimanta pentru etichete</label>
-      <div class="row">
-        <select id="sPrinter"></select>
-        <button class="b" id="btnPrinters" style="flex:none">Reîncarcă lista</button>
-      </div>
-      <div class="hint" id="printerHint"></div>
-      <div class="row">
-        <button class="b big" id="btnTest">Printează o etichetă de test</button>
-        <button class="b big" id="btnTestDlg">Test cu fereastră de dialog</button>
-      </div>
-      <details style="margin-top:12px">
-        <summary style="cursor:pointer;font-weight:600">Eticheta iese micșorată, rotită sau decalată?</summary>
-        <div class="hint" style="font-size:14px" id="paperHelp"></div>
-      </details>
-
-      <h2 style="margin-top:22px">Backup</h2>
-      <p class="hint" style="font-size:14px">Datele sunt salvate pe acest calculator, în fișierul <b>data.json</b>. La fiecare pornire se face automat o copie în folderul <b>backups</b> (se păstrează ultimele 30). Exportă un backup ca să muți template-urile pe alt PC. Se pot importa și backup-urile făcute cu versiunea din browser.</p>
-      <div class="row">
-        <button class="b big" id="btnExport">Exportă backup (.json)</button>
-        <button class="b big" id="btnImport">Importă backup</button>
-      </div>
-      <button class="b" id="btnFolder" style="width:100%;margin-top:8px">Deschide folderul cu date</button>
+    <div class="set-col">
+      <section>
+        <h2 class="group-h">TEXT ȘI LOT</h2>
+        <div class="card group">
+          <div class="gr col"><label class="fl">Subsol, pe toate etichetele<textarea class="in" id="sFooter"></textarea></label></div>
+          <div class="gr col"><label class="fl">Format lot automat (gol = lot scris de mână)<input class="in" id="sLot" placeholder="ex. L-ZZLLAA" autocomplete="off"></label>
+            <div class="hint" id="lotEx"></div>
+            <div class="hint">Coduri: <b>ZZ</b> zi, <b>LL</b> lună, <b>AA</b> an (2 cifre), <b>AAAA</b> an (4 cifre), <b>NNN</b> ziua din an.</div></div>
+        </div>
+      </section>
+      <section>
+        <h2 class="group-h">DATE ȘI BACKUP</h2>
+        <div class="card group">
+          <div class="gr"><span>Backup automat</span><span class="muted" id="bkInfo"></span></div>
+          <div class="gr" style="justify-content:flex-start;flex-wrap:wrap;gap:8px">
+            <button class="btn sm" id="btnExport">Exportă backup</button>
+            <button class="btn sm" id="btnImport">Importă backup…</button>
+            <button class="link" id="btnFolder" style="margin-left:auto">Deschide folderul cu date</button>
+          </div>
+          <div class="gr col"><span class="hint">Datele sunt în fișierul <b>data.json</b>. La fiecare pornire se face o copie în <b>backups</b> (se păstrează ultimele 30). Se pot importa și backup-urile din versiunea de browser.</span></div>
+        </div>
+      </section>
       <input type="file" id="fileImp" accept=".json" class="hide">
     </div>
   </div>
 </section>
 </main>
+</div>
 
 <div id="printArea"></div>
 <div id="measure"></div>
-<div class="toast" id="toast"></div>
-<div class="modal hide" id="modal"><div class="mbox"><h2 id="mTitle"></h2><div id="mBody"></div><div class="row" style="margin-top:14px"><button class="b p big" id="mOk">Am înțeles</button></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button class="ta hide" id="toastAct"></button></div>
+<div class="modal hide" id="modal"><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="mh"><h2 id="mTitle"></h2></div><div class="mb" id="mBody"></div><div class="ma" id="mActs"></div></div></div>
 
 <script src="data.js"></script>
 <script src="util.js"></script>

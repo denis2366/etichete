@@ -21,9 +21,13 @@ Aplicația funcționează complet fără internet, iar fontul etichetei (Archivo
 
 ## Folosire
 
-- **Printare:** cauți produsul (Ctrl+F), verifici data producției, expirarea și lotul, apoi apeși **Enter** și eticheta pleacă direct la imprimantă.
-- **Casete goale:** bifa lasă cele 3 casete libere, pentru completat cu pixul.
-- **Listă de printat:** adaugi mai multe produse și le printezi pe toate deodată.
+Bara din stânga are două părți: **Producție** (Printare, Istoric), pentru lucrul de zi cu zi, și **Birou** (Template-uri, Setări), pentru modificări.
+
+- **Printare:** scrii primele litere ale produsului (Ctrl+F) și apeși Enter, sau apeși pe placa lui. Produsele folosite des în ultimele 30 de zile apar primele. Verifici data producției, expirarea și lotul, alegi câte etichete vrei (−/+ sau 10/20/50) și apeși **Enter** sau butonul mare. Eticheta pleacă direct la imprimantă, iar butonul arată „Se printează…”, apoi „Trimis”.
+- **Peste 50 de etichete** aplicația cere o confirmare, ca o greșeală de tastare să nu golească rola.
+- **Casete goale:** butonul lasă cele 3 casete libere, pentru completat cu pixul.
+- **Listă de printat:** „+ Adaugă în listă” strânge mai multe produse, iar „Printează lista” le trimite pe toate deodată. Lista se golește după printare.
+- **Mărește eticheta:** clic pe miniatură arată eticheta mare, exact cum se printează.
 - **Istoric:** fiecare printare se salvează (data și ora, produsul, producția, expirarea, lotul sau „casete goale”, numărul de etichete, imprimanta). Poți filtra după perioadă și produs, iar **Exportă CSV** creează un fișier care se deschide corect în Excel.
 
 ## Unde sunt datele
