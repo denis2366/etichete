@@ -57,6 +57,9 @@ if(!Array.isArray(db.added))db.added=[];
 for(const p of PRODUSE_NOI){if(db.added.includes(p.name))continue;
   if(!db.templates.some(t=>t.name===p.name))db.templates.push({id:uid(),expTxt:'Expiră la:',weight:'',extra:'Nu conține carne de porc sau derivate din carne de porc',...p,days:p.days===''?'':String(p.days)});
   db.added.push(p.name)}
+for(const c of CORECTURI){if(db.added.includes(c.id))continue;
+  const t=db.templates.find(x=>x.name===c.name);if(t&&(t[c.field]===''||t[c.field]==null))t[c.field]=c.value;
+  db.added.push(c.id)}
 save();
 
 // numere în română: 1 etichetă, 2 etichete, 20 de etichete
