@@ -51,7 +51,7 @@ app.whenReady().then(async () => {
     const r = await win.webContents.executeJavaScript('runFit()');
     check(r.fontOk, 'fontul Archivo Narrow s-a încărcat local (400 și 700, cu ș ț)');
     const names = new Set(r.results.map((x) => x.name));
-    check(names.size === 47, `produse testate: ${names.size}`);
+    check(names.size === r.total && r.total >= 48, `produse testate: ${names.size} din ${r.total}`);
     const bad = r.results.filter((x) => !x.ok);
     for (const b of bad) console.log(`        ✗ ${b.name} [${b.sc}] font ${b.f}pt over=${b.over} sare=${b.sareOk} interior=${b.allInside}`);
     check(bad.length === 0, `toate etichetele încap (${r.results.length} randări: completat / casete goale / cu cantitate netă)`);

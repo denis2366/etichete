@@ -52,6 +52,11 @@ db.templates.forEach(t=>{const m=String(t.nEn||'').match(/([\d.,]+)\s*kcal/i);if
 if(!db.settings.footer||db.settings.footer==='Produs pentru S.C. Bastet Trading SRL')db.settings.footer='Produs pentru S.C. Bastet Trading SRL\nTel: +40 766 059 959 · Str. Popa Nan nr. 119, București';
 if(db.nutV!==2){const NK=['nEn','nFat','nSat','nCarb','nSug','nProt','nSalt'];for(const t of db.templates){const p=PRODUSE_INITIALE.find(x=>x.name===t.name);if(p)NK.forEach(k=>t[k]=p[k])}db.nutV=2}
 if(!db.last)db.last={};
+// produsele noi din PRODUSE_NOI se adaugă o singură dată; dacă le ștergi, nu mai revin
+if(!Array.isArray(db.added))db.added=[];
+for(const p of PRODUSE_NOI){if(db.added.includes(p.name))continue;
+  if(!db.templates.some(t=>t.name===p.name))db.templates.push({id:uid(),expTxt:'Expiră la:',weight:'',extra:'Nu conține carne de porc sau derivate din carne de porc',...p,days:p.days===''?'':String(p.days)});
+  db.added.push(p.name)}
 save();
 
 // numere în română: 1 etichetă, 2 etichete, 20 de etichete

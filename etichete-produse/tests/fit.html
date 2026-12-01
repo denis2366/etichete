@@ -45,7 +45,7 @@ window.runFit = async () => {
     }
   }
   stage.innerHTML = '';
-  return { fontOk, family: getComputedStyle(document.body.appendChild(Object.assign(document.createElement('div'), { className: 'lbl' }))).fontFamily, results };
+  return { total: PRODUSE_INITIALE.length, fontOk, family: getComputedStyle(document.body.appendChild(Object.assign(document.createElement('div'), { className: 'lbl' }))).fontFamily, results };
 };
 // HTML-ul de printare pentru primele N produse (identic cu doPrint din app.js)
 window.printHTML = (names) => {
